@@ -1,0 +1,953 @@
+{
+  "schema": 1,
+  "runId": 49221320690,
+  "runNumber": 20,
+  "runAttempt": 1,
+  "workflow": "CodeQL nightly",
+  "workflowSlug": "codeql-nightly",
+  "workflowId": 325797362,
+  "workflowPath": ".github/workflows/codeql-nightly.yml",
+  "event": "schedule",
+  "branch": "main",
+  "sha": "4b679e44d660541d2320969209daa215fb7580f8",
+  "conclusion": "failure",
+  "htmlUrl": "https://github.com/curtcox/twistedpear/actions/runs/49221320690",
+  "createdAt": "2026-12-14T05:41:33Z",
+  "startedAt": "2026-12-14T05:41:33Z",
+  "completedAt": "2026-12-14T05:52:36Z",
+  "wallMs": 663000,
+  "queuedMs": 0,
+  "jobCount": 5,
+  "runnerMs": 1092000,
+  "weightedMs": 7032000,
+  "billableMs": 0,
+  "billable": {
+    "UBUNTU": {
+      "totalMs": 0,
+      "jobs": 4
+    },
+    "MACOS": {
+      "totalMs": 0,
+      "jobs": 1
+    }
+  },
+  "queuedJobMs": 11000,
+  "cpuSeconds": 2455.2,
+  "peakMemPct": 99.64,
+  "telemetryJobCount": 5,
+  "collectedAt": "2026-12-14T05:53:03.800Z",
+  "jobs": [
+    {
+      "id": 151423374879,
+      "name": "analyze (java-kotlin, ubuntu-latest, none)",
+      "status": "completed",
+      "conclusion": "failure",
+      "runnerOs": "UBUNTU",
+      "runnerName": "GitHub Actions 1000131443",
+      "runnerGroup": "GitHub Actions",
+      "selfHosted": false,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "createdAt": "2026-12-14T05:41:34Z",
+      "startedAt": "2026-12-14T05:41:36Z",
+      "completedAt": "2026-12-14T05:43:29Z",
+      "queuedMs": 2000,
+      "durationMs": 113000,
+      "billableMs": 0,
+      "weightedMs": 113000,
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:37Z",
+          "completedAt": "2026-12-14T05:41:38Z",
+          "durationMs": 1000
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:38Z",
+          "completedAt": "2026-12-14T05:41:41Z",
+          "durationMs": 3000
+        },
+        {
+          "name": "Start job telemetry",
+          "number": 3,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:41Z",
+          "completedAt": "2026-12-14T05:41:44Z",
+          "durationMs": 3000
+        },
+        {
+          "name": "Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 4,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:44Z",
+          "completedAt": "2026-12-14T05:41:59Z",
+          "durationMs": 15000
+        },
+        {
+          "name": "Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 5,
+          "conclusion": "failure",
+          "startedAt": "2026-12-14T05:41:59Z",
+          "completedAt": "2026-12-14T05:43:16Z",
+          "durationMs": 77000
+        },
+        {
+          "name": "Finish job telemetry",
+          "number": 6,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:43:16Z",
+          "completedAt": "2026-12-14T05:43:19Z",
+          "durationMs": 3000
+        },
+        {
+          "name": "Post Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 10,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:43:19Z",
+          "completedAt": "2026-12-14T05:43:19Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Post Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 11,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:43:19Z",
+          "completedAt": "2026-12-14T05:43:27Z",
+          "durationMs": 8000
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:43:27Z",
+          "completedAt": "2026-12-14T05:43:27Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Complete job",
+          "number": 13,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:43:27Z",
+          "completedAt": "2026-12-14T05:43:27Z",
+          "durationMs": 0
+        }
+      ],
+      "resources": {
+        "schema": 1,
+        "label": "analyze",
+        "startedAt": "2026-12-14T05:41:44.380Z",
+        "finishedAt": "2026-12-14T05:43:16.815Z",
+        "durationMs": 92434,
+        "intervalMs": 5000,
+        "sampleCount": 20,
+        "runner": {
+          "platform": "linux",
+          "arch": "x64",
+          "release": "7.0.0-1020-azure",
+          "cpuCount": 4,
+          "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "memTotalBytes": 16758394880,
+          "osLabel": "Linux",
+          "runnerName": "GitHub Actions 1000131443",
+          "imageOs": "ubuntu26"
+        },
+        "cpuPct": {
+          "key": "cpuPct",
+          "samples": 20,
+          "mean": 46.55,
+          "p50": 57.68,
+          "p95": 73.97,
+          "max": 73.97,
+          "min": 0
+        },
+        "loadOne": {
+          "key": "loadOne",
+          "samples": 20,
+          "mean": 1.22,
+          "p50": 1.31,
+          "p95": 2.24,
+          "max": 2.24,
+          "min": 0.16
+        },
+        "memUsedBytes": {
+          "key": "memUsedBytes",
+          "samples": 20,
+          "mean": 1350366617.6,
+          "p50": 1427468288,
+          "p95": 1645019136,
+          "max": 1645019136,
+          "min": 921419776
+        },
+        "memUsedPct": {
+          "key": "memUsedPct",
+          "samples": 20,
+          "mean": 8.06,
+          "p50": 8.52,
+          "p95": 9.82,
+          "max": 9.82,
+          "min": 5.5
+        },
+        "procs": {
+          "key": "procs",
+          "samples": 20,
+          "mean": 163.4,
+          "p50": 164,
+          "p95": 169,
+          "max": 169,
+          "min": 155
+        },
+        "diskWorkspacePct": {
+          "key": "diskWorkspacePct",
+          "samples": 20,
+          "mean": 40.01,
+          "p50": 40.05,
+          "p95": 40.06,
+          "max": 40.06,
+          "min": 39.94
+        },
+        "runnerDiskGrowthBytes": 180527104,
+        "ioReadBytes": 193724416,
+        "ioWriteBytes": 262860800,
+        "netRxBytes": 277331454,
+        "netTxBytes": 2540558,
+        "cpuSeconds": 172.1
+      },
+      "matrix": null
+    },
+    {
+      "id": 151423375156,
+      "name": "analyze (python, ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "runnerOs": "UBUNTU",
+      "runnerName": "GitHub Actions 1000131444",
+      "runnerGroup": "GitHub Actions",
+      "selfHosted": false,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "createdAt": "2026-12-14T05:41:34Z",
+      "startedAt": "2026-12-14T05:41:36Z",
+      "completedAt": "2026-12-14T05:42:35Z",
+      "queuedMs": 2000,
+      "durationMs": 59000,
+      "billableMs": 0,
+      "weightedMs": 59000,
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:37Z",
+          "completedAt": "2026-12-14T05:41:37Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:37Z",
+          "completedAt": "2026-12-14T05:41:41Z",
+          "durationMs": 4000
+        },
+        {
+          "name": "Start job telemetry",
+          "number": 3,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:41Z",
+          "completedAt": "2026-12-14T05:41:43Z",
+          "durationMs": 2000
+        },
+        {
+          "name": "Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 4,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:43Z",
+          "completedAt": "2026-12-14T05:41:58Z",
+          "durationMs": 15000
+        },
+        {
+          "name": "Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 5,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:58Z",
+          "completedAt": "2026-12-14T05:42:31Z",
+          "durationMs": 33000
+        },
+        {
+          "name": "Finish job telemetry",
+          "number": 6,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:31Z",
+          "completedAt": "2026-12-14T05:42:33Z",
+          "durationMs": 2000
+        },
+        {
+          "name": "Post Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 10,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:33Z",
+          "completedAt": "2026-12-14T05:42:33Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Post Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 11,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:33Z",
+          "completedAt": "2026-12-14T05:42:34Z",
+          "durationMs": 1000
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:34Z",
+          "completedAt": "2026-12-14T05:42:34Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Complete job",
+          "number": 13,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:34Z",
+          "completedAt": "2026-12-14T05:42:34Z",
+          "durationMs": 0
+        }
+      ],
+      "resources": {
+        "schema": 1,
+        "label": "analyze",
+        "startedAt": "2026-12-14T05:41:43.633Z",
+        "finishedAt": "2026-12-14T05:42:31.479Z",
+        "durationMs": 47846,
+        "intervalMs": 5000,
+        "sampleCount": 11,
+        "runner": {
+          "platform": "linux",
+          "arch": "x64",
+          "release": "7.0.0-1020-azure",
+          "cpuCount": 4,
+          "cpuModel": "AMD EPYC 7763 64-Core Processor",
+          "memTotalBytes": 16759431168,
+          "osLabel": "Linux",
+          "runnerName": "GitHub Actions 1000131444",
+          "imageOs": "ubuntu26"
+        },
+        "cpuPct": {
+          "key": "cpuPct",
+          "samples": 10,
+          "mean": 45.13,
+          "p50": 55.32,
+          "p95": 94.66,
+          "max": 94.66,
+          "min": 1.78
+        },
+        "loadOne": {
+          "key": "loadOne",
+          "samples": 11,
+          "mean": 1.31,
+          "p50": 1.15,
+          "p95": 1.97,
+          "max": 1.97,
+          "min": 0.82
+        },
+        "memUsedBytes": {
+          "key": "memUsedBytes",
+          "samples": 11,
+          "mean": 1277590434.91,
+          "p50": 1133768704,
+          "p95": 2335981568,
+          "max": 2335981568,
+          "min": 905781248
+        },
+        "memUsedPct": {
+          "key": "memUsedPct",
+          "samples": 11,
+          "mean": 7.62,
+          "p50": 6.76,
+          "p95": 13.94,
+          "max": 13.94,
+          "min": 5.4
+        },
+        "procs": {
+          "key": "procs",
+          "samples": 11,
+          "mean": 174.73,
+          "p50": 175,
+          "p95": 178,
+          "max": 178,
+          "min": 173
+        },
+        "diskWorkspacePct": {
+          "key": "diskWorkspacePct",
+          "samples": 11,
+          "mean": 39.95,
+          "p50": 39.95,
+          "p95": 39.96,
+          "max": 39.96,
+          "min": 39.94
+        },
+        "runnerDiskGrowthBytes": 28872704,
+        "ioReadBytes": 108990464,
+        "ioWriteBytes": 94490624,
+        "netRxBytes": 184524,
+        "netTxBytes": 1817590,
+        "cpuSeconds": 86.4
+      },
+      "matrix": null
+    },
+    {
+      "id": 151423375164,
+      "name": "analyze (actions, ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "runnerOs": "UBUNTU",
+      "runnerName": "GitHub Actions 1000131446",
+      "runnerGroup": "GitHub Actions",
+      "selfHosted": false,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "createdAt": "2026-12-14T05:41:34Z",
+      "startedAt": "2026-12-14T05:41:37Z",
+      "completedAt": "2026-12-14T05:42:28Z",
+      "queuedMs": 3000,
+      "durationMs": 51000,
+      "billableMs": 0,
+      "weightedMs": 51000,
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:38Z",
+          "completedAt": "2026-12-14T05:41:40Z",
+          "durationMs": 2000
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:40Z",
+          "completedAt": "2026-12-14T05:41:45Z",
+          "durationMs": 5000
+        },
+        {
+          "name": "Start job telemetry",
+          "number": 3,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:45Z",
+          "completedAt": "2026-12-14T05:41:48Z",
+          "durationMs": 3000
+        },
+        {
+          "name": "Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 4,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:48Z",
+          "completedAt": "2026-12-14T05:41:59Z",
+          "durationMs": 11000
+        },
+        {
+          "name": "Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 5,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:59Z",
+          "completedAt": "2026-12-14T05:42:21Z",
+          "durationMs": 22000
+        },
+        {
+          "name": "Finish job telemetry",
+          "number": 6,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:21Z",
+          "completedAt": "2026-12-14T05:42:24Z",
+          "durationMs": 3000
+        },
+        {
+          "name": "Post Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 10,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:24Z",
+          "completedAt": "2026-12-14T05:42:24Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Post Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 11,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:24Z",
+          "completedAt": "2026-12-14T05:42:24Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:24Z",
+          "completedAt": "2026-12-14T05:42:25Z",
+          "durationMs": 1000
+        },
+        {
+          "name": "Complete job",
+          "number": 13,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:25Z",
+          "completedAt": "2026-12-14T05:42:25Z",
+          "durationMs": 0
+        }
+      ],
+      "resources": {
+        "schema": 1,
+        "label": "analyze",
+        "startedAt": "2026-12-14T05:41:48.041Z",
+        "finishedAt": "2026-12-14T05:42:21.600Z",
+        "durationMs": 33559,
+        "intervalMs": 5000,
+        "sampleCount": 8,
+        "runner": {
+          "platform": "linux",
+          "arch": "x64",
+          "release": "7.0.0-1018-aws",
+          "cpuCount": 4,
+          "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+          "memTotalBytes": 16463388672,
+          "osLabel": "Linux",
+          "runnerName": "GitHub Actions 1000131446",
+          "imageOs": "ubuntu26"
+        },
+        "cpuPct": {
+          "key": "cpuPct",
+          "samples": 7,
+          "mean": 36.22,
+          "p50": 38.7,
+          "p95": 84.96,
+          "max": 84.96,
+          "min": 1.34
+        },
+        "loadOne": {
+          "key": "loadOne",
+          "samples": 8,
+          "mean": 0.69,
+          "p50": 0.69,
+          "p95": 1.03,
+          "max": 1.03,
+          "min": 0.36
+        },
+        "memUsedBytes": {
+          "key": "memUsedBytes",
+          "samples": 8,
+          "mean": 1141410816,
+          "p50": 1182842880,
+          "p95": 1293291520,
+          "max": 1293291520,
+          "min": 906883072
+        },
+        "memUsedPct": {
+          "key": "memUsedPct",
+          "samples": 8,
+          "mean": 6.93,
+          "p50": 7.18,
+          "p95": 7.86,
+          "max": 7.86,
+          "min": 5.51
+        },
+        "procs": {
+          "key": "procs",
+          "samples": 8,
+          "mean": 191.38,
+          "p50": 192,
+          "p95": 193,
+          "max": 193,
+          "min": 190
+        },
+        "diskWorkspacePct": {
+          "key": "diskWorkspacePct",
+          "samples": 8,
+          "mean": 37.58,
+          "p50": 37.58,
+          "p95": 37.59,
+          "max": 37.59,
+          "min": 37.58
+        },
+        "runnerDiskGrowthBytes": 24481792,
+        "ioReadBytes": 97251328,
+        "ioWriteBytes": 100618240,
+        "netRxBytes": 69291,
+        "netTxBytes": 513764,
+        "cpuSeconds": 48.6
+      },
+      "matrix": null
+    },
+    {
+      "id": 151423375229,
+      "name": "analyze (javascript-typescript, ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "runnerOs": "UBUNTU",
+      "runnerName": "GitHub Actions 1000131445",
+      "runnerGroup": "GitHub Actions",
+      "selfHosted": false,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "createdAt": "2026-12-14T05:41:34Z",
+      "startedAt": "2026-12-14T05:41:36Z",
+      "completedAt": "2026-12-14T05:45:05Z",
+      "queuedMs": 2000,
+      "durationMs": 209000,
+      "billableMs": 0,
+      "weightedMs": 209000,
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:37Z",
+          "completedAt": "2026-12-14T05:41:38Z",
+          "durationMs": 1000
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:38Z",
+          "completedAt": "2026-12-14T05:41:42Z",
+          "durationMs": 4000
+        },
+        {
+          "name": "Start job telemetry",
+          "number": 3,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:42Z",
+          "completedAt": "2026-12-14T05:41:42Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 4,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:42Z",
+          "completedAt": "2026-12-14T05:41:52Z",
+          "durationMs": 10000
+        },
+        {
+          "name": "Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 5,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:52Z",
+          "completedAt": "2026-12-14T05:45:00Z",
+          "durationMs": 188000
+        },
+        {
+          "name": "Finish job telemetry",
+          "number": 6,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:45:00Z",
+          "completedAt": "2026-12-14T05:45:03Z",
+          "durationMs": 3000
+        },
+        {
+          "name": "Post Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 10,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:45:03Z",
+          "completedAt": "2026-12-14T05:45:03Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Post Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 11,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:45:03Z",
+          "completedAt": "2026-12-14T05:45:04Z",
+          "durationMs": 1000
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:45:04Z",
+          "completedAt": "2026-12-14T05:45:04Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Complete job",
+          "number": 13,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:45:04Z",
+          "completedAt": "2026-12-14T05:45:04Z",
+          "durationMs": 0
+        }
+      ],
+      "resources": {
+        "schema": 1,
+        "label": "analyze",
+        "startedAt": "2026-12-14T05:41:42.331Z",
+        "finishedAt": "2026-12-14T05:45:01.202Z",
+        "durationMs": 198871,
+        "intervalMs": 5000,
+        "sampleCount": 41,
+        "runner": {
+          "platform": "linux",
+          "arch": "x64",
+          "release": "7.0.0-1020-azure",
+          "cpuCount": 4,
+          "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "memTotalBytes": 16758394880,
+          "osLabel": "Linux",
+          "runnerName": "GitHub Actions 1000131445",
+          "imageOs": "ubuntu26"
+        },
+        "cpuPct": {
+          "key": "cpuPct",
+          "samples": 40,
+          "mean": 73.24,
+          "p50": 91.96,
+          "p95": 99.75,
+          "max": 99.8,
+          "min": 2.16
+        },
+        "loadOne": {
+          "key": "loadOne",
+          "samples": 41,
+          "mean": 3.63,
+          "p50": 4.06,
+          "p95": 6,
+          "max": 6,
+          "min": 0.13
+        },
+        "memUsedBytes": {
+          "key": "memUsedBytes",
+          "samples": 41,
+          "mean": 5454940110.05,
+          "p50": 2157113344,
+          "p95": 11600928768,
+          "max": 11657277440,
+          "min": 927133696
+        },
+        "memUsedPct": {
+          "key": "memUsedPct",
+          "samples": 41,
+          "mean": 32.55,
+          "p50": 12.87,
+          "p95": 69.22,
+          "max": 69.56,
+          "min": 5.53
+        },
+        "procs": {
+          "key": "procs",
+          "samples": 41,
+          "mean": 165,
+          "p50": 164,
+          "p95": 168,
+          "max": 170,
+          "min": 162
+        },
+        "diskWorkspacePct": {
+          "key": "diskWorkspacePct",
+          "samples": 41,
+          "mean": 40.14,
+          "p50": 40.14,
+          "p95": 40.29,
+          "max": 40.39,
+          "min": 39.95
+        },
+        "runnerDiskGrowthBytes": 489910272,
+        "ioReadBytes": 133201920,
+        "ioWriteBytes": 3103608832,
+        "netRxBytes": 1272590,
+        "netTxBytes": 298989056,
+        "cpuSeconds": 582.6
+      },
+      "matrix": null
+    },
+    {
+      "id": 151423375253,
+      "name": "analyze (swift, macos-15, autobuild)",
+      "status": "completed",
+      "conclusion": "success",
+      "runnerOs": "MACOS",
+      "runnerName": "GitHub Actions 1000131447",
+      "runnerGroup": "GitHub Actions",
+      "selfHosted": false,
+      "labels": [
+        "macos-15"
+      ],
+      "createdAt": "2026-12-14T05:41:34Z",
+      "startedAt": "2026-12-14T05:41:36Z",
+      "completedAt": "2026-12-14T05:52:36Z",
+      "queuedMs": 2000,
+      "durationMs": 660000,
+      "billableMs": 0,
+      "weightedMs": 6600000,
+      "attempt": 1,
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:37Z",
+          "completedAt": "2026-12-14T05:41:39Z",
+          "durationMs": 2000
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:39Z",
+          "completedAt": "2026-12-14T05:41:44Z",
+          "durationMs": 5000
+        },
+        {
+          "name": "Start job telemetry",
+          "number": 3,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:44Z",
+          "completedAt": "2026-12-14T05:41:44Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 4,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:41:44Z",
+          "completedAt": "2026-12-14T05:42:09Z",
+          "durationMs": 25000
+        },
+        {
+          "name": "Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 5,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:42:09Z",
+          "completedAt": "2026-12-14T05:52:24Z",
+          "durationMs": 615000
+        },
+        {
+          "name": "Finish job telemetry",
+          "number": 6,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:52:24Z",
+          "completedAt": "2026-12-14T05:52:28Z",
+          "durationMs": 4000
+        },
+        {
+          "name": "Post Run github/codeql-action/analyze@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 10,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:52:28Z",
+          "completedAt": "2026-12-14T05:52:28Z",
+          "durationMs": 0
+        },
+        {
+          "name": "Post Run github/codeql-action/init@ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
+          "number": 11,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:52:28Z",
+          "completedAt": "2026-12-14T05:52:29Z",
+          "durationMs": 1000
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:52:29Z",
+          "completedAt": "2026-12-14T05:52:30Z",
+          "durationMs": 1000
+        },
+        {
+          "name": "Complete job",
+          "number": 13,
+          "conclusion": "success",
+          "startedAt": "2026-12-14T05:52:30Z",
+          "completedAt": "2026-12-14T05:52:34Z",
+          "durationMs": 4000
+        }
+      ],
+      "resources": {
+        "schema": 1,
+        "label": "analyze",
+        "startedAt": "2026-12-14T05:41:44.640Z",
+        "finishedAt": "2026-12-14T05:52:26.177Z",
+        "durationMs": 641526,
+        "intervalMs": 5000,
+        "sampleCount": 130,
+        "runner": {
+          "platform": "darwin",
+          "arch": "arm64",
+          "release": "24.6.0",
+          "cpuCount": 3,
+          "cpuModel": "Apple M1 (Virtual)",
+          "memTotalBytes": 7516192768,
+          "osLabel": "macOS",
+          "runnerName": "GitHub Actions 1000131447",
+          "imageOs": "macos15"
+        },
+        "cpuPct": {
+          "key": "cpuPct",
+          "samples": 130,
+          "mean": 81.34,
+          "p50": 84.54,
+          "p95": 99.73,
+          "max": 100,
+          "min": 34.27
+        },
+        "loadOne": {
+          "key": "loadOne",
+          "samples": 130,
+          "mean": 19.21,
+          "p50": 14.8,
+          "p95": 58.53,
+          "max": 93.62,
+          "min": 7.31
+        },
+        "memUsedBytes": {
+          "key": "memUsedBytes",
+          "samples": 130,
+          "mean": 6503702149.91,
+          "p50": 6952255488,
+          "p95": 7446888448,
+          "max": 7489011712,
+          "min": 4382326784
+        },
+        "memUsedPct": {
+          "key": "memUsedPct",
+          "samples": 130,
+          "mean": 86.53,
+          "p50": 92.5,
+          "p95": 99.08,
+          "max": 99.64,
+          "min": 58.31
+        },
+        "procs": null,
+        "diskWorkspacePct": {
+          "key": "diskWorkspacePct",
+          "samples": 130,
+          "mean": 87.92,
+          "p50": 87.91,
+          "p95": 88.55,
+          "max": 88.6,
+          "min": 86.28
+        },
+        "runnerDiskGrowthBytes": 5599780864,
+        "ioReadBytes": null,
+        "ioWriteBytes": null,
+        "netRxBytes": null,
+        "netTxBytes": null,
+        "cpuSeconds": 1565.5
+      },
+      "matrix": null
+    }
+  ]
+}
