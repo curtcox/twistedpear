@@ -2095,6 +2095,13 @@
       "evidence": ["packages/reticulum-ts/src/runtime/bare/sockets.ts"],
       "notes": "Imported from lint-ratchet.json: 5193 baselined @typescript-eslint/no-unused-vars entries across 164 files."
     },
+    "QL-TASKLINES-CONVERT": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx tasklines check --strict TASKS.md && npm run test:doc-audit && npm run check:ci-base",
+      "added": "2026-12-20",
+      "notes": "Pin github:curtcox/todo at a release tag (v0.1.0 as of 2026-12-20) as a devDependency. The guide's 'stop and ask' case applies: there are several registers (STATUS-SOFTWARE, -SOFTWARE-OPTIONAL, -HARDWARE, RELEASE-PLAN, and the STATUS-COMPLETE* ledgers, about 500 rows) plus work/metadata.json, resources.json and the append-only history.jsonl. Agree a mapping with @curt before writing TASKS.md. Features Tasklines may not cover, each needing a decision to keep, port or drop: work:done running a verify command before close; work:check failing on done rows with no journal entry; GATE-* items derived from checks.json; ratchet-to-task import; res: resource tokens (perhaps Tasklines resources/needs:); the work:next class ordering; the audit clock; and doc-audit's register: links. Rewrite AGENTS.md 'Tracked work', docs/work-tracking.md and the scripts/work/* wiring, and add the SessionStart/PostToolUse hooks and a CI check --strict step. Do it in one commit so there are never two sources of truth."
+    },
     "QL-TYPED-TYPESCRIPT-ESLINT-NO-FLOATING-PROMISES": {
       "type": "bug",
       "requires": [],

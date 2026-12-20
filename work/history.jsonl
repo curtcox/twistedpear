@@ -350,3 +350,4 @@
 {"at":"2026-12-20T15:53:42.398Z","actor":"Claude","action":"add","id":"QL-ARCH-RECOMPOSE-SPLITS","to":"open","type":"quality","verify":"npx vitest run conformance/architecture/split-shape.test.mjs && npm run sizes && npm run check:fast","requires":["QL-ARCH-SPLIT-NAME-RULE","QL-ARCH-GATE-MIGRATE"]}
 {"at":"2026-12-20T15:53:42.830Z","actor":"Claude","action":"add","id":"QL-ARCH-DRAIN-CLONES","to":"open","type":"quality","verify":"npm run jscpd:check","requires":["QL-ARCH-DRY-BYTES"]}
 {"at":"2026-12-20T15:53:43.259Z","actor":"Claude","action":"add","id":"QL-ARCH-GOVERNANCE-CONSOLIDATE","to":"open","type":"quality","verify":"npx vitest run conformance/architecture/gate-manifest.test.mjs && npm run check:ci-base"}
+{"at":"2026-12-20T15:57:09.626Z","actor":"Claude","action":"add","id":"QL-TASKLINES-CONVERT","to":"open","type":"quality","verify":"npx tasklines check --strict TASKS.md && npm run test:doc-audit && npm run check:ci-base"}
