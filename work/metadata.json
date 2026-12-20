@@ -1820,6 +1820,109 @@
       "added": "2026-08-27",
       "notes": "conformance/handbook/applet-chapters.mjs is a hand-maintained id -> chapter map that both the Node and browser handbook runners throw on when an applet is missing. It drifted twice: apps-channel-isolation (added 2026-08-17) and storage-sync (added 2026-08-25) were both unmapped and were only added in abf9451c. The file's own docstring already records that the two copies it replaced 'had to stay in step by hand — and did not'. The mapping is fully derivable: each chapter's markdown embeds its applet with a {{applet:NAME}} marker, which is how both missing entries were resolved. Generating the map from those markers at build time removes the class of failure rather than the instances."
     },
+    "QL-ARCH-BOILERPLATE-SHAPE": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx vitest run conformance/architecture/boilerplate-shape.test.mjs",
+      "added": "2026-12-20",
+      "notes": "Starting count is 475 in packages/protocol (State = Record<string, never> plus step…WithActions plus readers). Normal clone detection misses these because the identifiers differ."
+    },
+    "QL-ARCH-CLONE-NEW-CODE": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx vitest run conformance/architecture/clone-new-code.test.mjs && npm run jscpd:check",
+      "added": "2026-12-20",
+      "notes": "jscpd runs at default thresholds, so a new 8-line helper copy passes. Use a stricter config scoped to the diff so the existing baseline does not churn."
+    },
+    "QL-ARCH-CONSTANT-DUP": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx vitest run conformance/architecture/constant-single-definition.test.mjs",
+      "added": "2026-12-20",
+      "notes": "Use a TS-AST scan for exported numeric constants with the same meaning in more than one module, plus no-magic-numbers in protocol roots. Drain-only baseline; draining it is QL-ARCH-DRY-CONSTANTS."
+    },
+    "QL-ARCH-DETECTOR-SURVEY": {
+      "type": "quality",
+      "requires": [],
+      "verify": "test -f docs/architecture-detectors.md && npm run test:doc-audit",
+      "added": "2026-12-20",
+      "notes": "Findings to cover: 23 concatBytes copies and ~70 hex helpers; 475 empty-state protocol machines; 119 part-N/extracted-N size-gate splits; 362 jscpd clone pairs; spread-out wire constants; governance sprawl. Look at: jscpd with lower min-tokens/type-2 clones, PMD CPD, ast-grep/semgrep structural rules, cohesion metrics, code-maat change coupling (already in survey), dependency-cruiser re-export-shell detection, eslint no-magic-numbers. Each new rule found becomes its own QL-ARCH-* item."
+    },
+    "QL-ARCH-DRAIN-CLONES": {
+      "type": "quality",
+      "requires": ["QL-ARCH-DRY-BYTES"],
+      "verify": "npm run jscpd:check",
+      "added": "2026-12-20",
+      "notes": "Many protocol clone pairs are probably the duplicated byte helpers, so drain those first. To close, the protocol and harness-mobile entries in jscpd-ratchet.json must be gone."
+    },
+    "QL-ARCH-DRY-BYTES": {
+      "type": "quality",
+      "requires": ["QL-ARCH-HELPER-SINGLE-DEF"],
+      "verify": "npx vitest run conformance/architecture/helper-single-definition.test.mjs && npm run check:fast && npm run sansio",
+      "added": "2026-12-20",
+      "notes": "Home is effects or a new tiny package below protocol; it must stay Sans-IO and keep coupling-rules maxDependsOn intact. Done when the helper-single-definition baseline is empty."
+    },
+    "QL-ARCH-DRY-CONSTANTS": {
+      "type": "quality",
+      "requires": ["QL-ARCH-CONSTANT-DUP"],
+      "verify": "npx vitest run conformance/architecture/constant-single-definition.test.mjs && npm run check:fast && npm run generated:check",
+      "added": "2026-12-20"
+    },
+    "QL-ARCH-GATE-COMBINATOR": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx vitest run packages/protocol/test/gate-combinator.test.ts && npm run check:fast && npm run sansio",
+      "added": "2026-12-20",
+      "notes": "Keep the property the current rule protects (decisions leave through actions, not ad-hoc reads) but state it once in a combinator. Readers and types should be derived, not written by hand."
+    },
+    "QL-ARCH-GATE-MIGRATE": {
+      "type": "quality",
+      "requires": ["QL-ARCH-GATE-COMBINATOR", "QL-ARCH-BOILERPLATE-SHAPE"],
+      "verify": "npx vitest run conformance/architecture/boilerplate-shape.test.mjs && npm run check:ci-base",
+      "added": "2026-12-20",
+      "notes": "Done when the boilerplate-shape baseline is empty. Do it one module per PR; run the authored sim replay and the protocol conformance tests on each."
+    },
+    "QL-ARCH-GOVERNANCE-CONSOLIDATE": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx vitest run conformance/architecture/gate-manifest.test.mjs && npm run check:ci-base",
+      "added": "2026-12-20",
+      "notes": "Today each gate's name, config, baseline, script and severity live in separate places. Put them in a single declarative entry per gate."
+    },
+    "QL-ARCH-HELPER-SINGLE-DEF": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx vitest run conformance/architecture/helper-single-definition.test.mjs && npm run ast-grep:check",
+      "added": "2026-12-20",
+      "notes": "ast-grep rule in ast-grep-rules/ with a drain-only baseline, so today's copies are baselined and new ones fail. Draining that baseline is QL-ARCH-DRY-BYTES."
+    },
+    "QL-ARCH-RECOMPOSE-SPLITS": {
+      "type": "quality",
+      "requires": ["QL-ARCH-SPLIT-NAME-RULE", "QL-ARCH-GATE-MIGRATE"],
+      "verify": "npx vitest run conformance/architecture/split-shape.test.mjs && npm run sizes && npm run check:fast",
+      "added": "2026-12-20",
+      "notes": "Comes after the gate migration because removing the boilerplate will shrink many of these files below the limit, so no split is needed."
+    },
+    "QL-ARCH-RELEASE-TREND": {
+      "type": "quality",
+      "requires": [
+        "QL-ARCH-HELPER-SINGLE-DEF",
+        "QL-ARCH-SPLIT-NAME-RULE",
+        "QL-ARCH-BOILERPLATE-SHAPE",
+        "QL-ARCH-CLONE-NEW-CODE",
+        "QL-ARCH-CONSTANT-DUP"
+      ],
+      "verify": "npx vitest run conformance/architecture/release-trend.test.mjs",
+      "added": "2026-12-20",
+      "notes": "Ratchets stop debt from growing, but nothing rewards consolidation. A trend checked at each release catches drift that each per-PR gate allows on its own."
+    },
+    "QL-ARCH-SPLIT-NAME-RULE": {
+      "type": "quality",
+      "requires": [],
+      "verify": "npx vitest run conformance/architecture/split-shape.test.mjs && npm run sizes",
+      "added": "2026-12-20",
+      "notes": "The size gate is satisfied today by mechanical splits (119 files). Baseline the existing ones (drain-only) and update docs/file-sizes.md to say what a real decomposition looks like."
+    },
     "QL-ASSURANCE-GAPS": {
       "type": "quality",
       "requires": [],
