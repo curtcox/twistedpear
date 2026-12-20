@@ -279,7 +279,7 @@ to the cookbook conformance sweep.
 
 **Enables.** An author-facing standard library of render helpers, which is the smaller
 alternative to the React reconciler already carried in
-[STATUS-SOFTWARE-OPTIONAL.md](../../STATUS-SOFTWARE-OPTIONAL.md). Decide which of the two you
+[STATUS-SOFTWARE-OPTIONAL.md](../../TASKS.md#optional). Decide which of the two you
 want before building either.
 
 ## K — Link-condition simulation
@@ -322,7 +322,7 @@ that depend on knowing whether today's loopback is deliberate.
 **Tracked elsewhere, deliberately untouched:** the React reconciler renderer, Hyperbee
 replication, transport-backed mini-app announces, shared mini-app storage, publisher key
 rotation, revocation lists, and delta updates
-([STATUS-SOFTWARE-OPTIONAL.md](../../STATUS-SOFTWARE-OPTIONAL.md), `docs/package-format.md`),
+([STATUS-SOFTWARE-OPTIONAL.md](../../TASKS.md#optional), `docs/package-format.md`),
 and Android background execution and scheduled wake (the mobile lifecycle ledger).
 
 **Waiting on another plan:** per-app data export and import. Its shape depends on whether a

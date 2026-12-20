@@ -2,18 +2,30 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { repoRoot } from "./repo-root.mjs";
-import { REGISTER_FILES } from "./paths.mjs";
+import { registerFiles } from "./paths.mjs";
+import { isTasklinesFile, taskRows } from "./tasklines.mjs";
 
-/** @typedef {{ id: string; status: string; file: string; line: number }} RegisterRow */
+/** @typedef {{ id: string; status: string; file: string; line: number; title?: string; requires?: string[] }} RegisterRow */
 
 const VALID_STATUS = new Set(["done", "open", "planned", "deferred"]);
+
+/**
+ * Register rows of one file: named tasks for the Tasklines work list, table
+ * rows for the ledgers and for the table registers older commits hold.
+ * @param {string} text
+ * @param {string} file
+ * @returns {RegisterRow[]}
+ */
+export function parseRegisterRows(text, file) {
+  return isTasklinesFile(file) ? taskRows(text, file) : tableRows(text, file);
+}
 
 /**
  * @param {string} text
  * @param {string} file
  * @returns {RegisterRow[]}
  */
-export function parseRegisterRows(text, file) {
+function tableRows(text, file) {
   /** @type {RegisterRow[]} */
   const rows = [];
   const lines = text.split("\n");
@@ -40,7 +52,7 @@ export function parseRegisterRows(text, file) {
 export function loadAllRegisterRows(root = repoRoot()) {
   /** @type {RegisterRow[]} */
   const all = [];
-  for (const rel of REGISTER_FILES) {
+  for (const rel of registerFiles(root)) {
     const text = readFileSync(join(root, rel), "utf8");
     all.push(...parseRegisterRows(text, rel));
   }

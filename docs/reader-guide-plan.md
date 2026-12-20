@@ -11,7 +11,7 @@ appendices of the three reader guides; those appendices, not this page, describe
 ships.
 
 This page is a work order, not a status register. The authoritative registers remain
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md), [STATUS-HARDWARE.md](../STATUS-HARDWARE.md),
+[TASKS.md](../TASKS.md), [STATUS-HARDWARE.md](../STATUS-HARDWARE.md),
 and [LIMITATIONS.md](../LIMITATIONS.md); where they disagree with this page, they win.
 
 Three reader-facing docs each maintain a "feature status" appendix listing everything they
@@ -30,7 +30,7 @@ Each appendix row has a "Tracked as" column. Use it to sort:
 
 **In scope (implement):**
 
-- Rows tracked as "This cookbook", `STATUS-SOFTWARE.md`, or a `docs/*.md` design doc, where
+- Rows tracked as "This cookbook", `TASKS.md`, or a `docs/*.md` design doc, where
   the blocker is unwritten code rather than absent hardware, an Apple/Google account, or a
   deliberate v1 exclusion.
 - Anything whose blocker text describes missing plumbing that exists in the protocol layer
@@ -40,7 +40,7 @@ Each appendix row has a "Tracked as" column. Use it to sort:
 
 - Anything tracked as an `H<N>` hardware-debt ID (H2, H3, H4, H7, H8, H9, H11–H20) — these
   need physical handsets, RNodes, real LANs, or Windows machines.
-- Anything tracked as an `RQ-*` row in `STATUS-SOFTWARE.md` — those are long-duration soaks
+- Anything tracked as an `RQ-*` task in `TASKS.md` — those are long-duration soaks
   and a `reticulum-ts` release, gated on wall-clock time, not code.
 - Store listings, notarization, signed installers, the Apple multicast entitlement — all
   gated on paid accounts (`RELEASE-PLAN.md`, `docs/ios-submission.md`).
@@ -70,14 +70,14 @@ panels or ship a real handset.
   All three appendices cross-reference each other; keep them consistent.
 - Bump `audited:` in the `tp-doc` frontmatter of every file you touch, and the
   "Last reviewed against the registers" date.
-- Update the authoritative registers (`STATUS-SOFTWARE.md`, `LIMITATIONS.md`) to match —
+- Update the authoritative registers (`TASKS.md`, `LIMITATIONS.md`) to match —
   the appendices state that the registers win on conflict, so the registers must move first.
 - Prose in the affected chapters updated so it no longer hedges around the gap you closed.
 - `npm run site:build` succeeds and the rendered site reflects the change.
 
 ## Ground rules
 
-- Start by reading the three appendices, `LIMITATIONS.md`, `STATUS-SOFTWARE.md`, and
+- Start by reading the three appendices, `LIMITATIONS.md`, `TASKS.md`, and
   `STATUS-HARDWARE.md` end to end, then produce a plan that classifies every row in all
   three appendices as in-scope / out-of-scope / needs-a-decision, and confirm that
   classification before writing code.

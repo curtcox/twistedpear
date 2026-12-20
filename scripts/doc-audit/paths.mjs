@@ -2,18 +2,48 @@ import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { repoRoot } from "./repo-root.mjs";
+import { TASKLINES_FILES } from "./tasklines.mjs";
 
 /** @typedef {{ file: string; line: number; column: string; token: string; reason?: string }} PathFinding */
 
+/**
+ * Files that hold register rows today: the finished-work ledgers (pipe tables)
+ * and the Tasklines work list. Optional files, such as TASKS-done.md before the
+ * first archive, are skipped while absent; see {@link registerFiles}.
+ */
 export const REGISTER_FILES = [
   "STATUS-COMPLETE.md",
   "STATUS-COMPLETE-PHASES.md",
   "STATUS-COMPLETE-PIPELINE.md",
   "STATUS-COMPLETE-APPS.md",
+  ...TASKLINES_FILES,
+];
+
+/**
+ * Files that held open register rows before the work list moved to TASKS.md
+ * (2026-12-20). Readers of git history (the journal epoch, work:diff) still
+ * need them to reconstruct older commits.
+ */
+export const FORMER_REGISTER_FILES = [
   "STATUS-SOFTWARE.md",
   "STATUS-HARDWARE.md",
   "RELEASE-PLAN.md",
 ];
+
+/** Every file that holds or has held register rows, for reading history. */
+export const HISTORICAL_REGISTER_FILES = [
+  ...FORMER_REGISTER_FILES,
+  ...REGISTER_FILES,
+];
+
+/**
+ * The register files present in a checkout.
+ * @param {string} root
+ * @returns {string[]}
+ */
+export function registerFiles(root) {
+  return REGISTER_FILES.filter((rel) => existsSync(join(root, rel)));
+}
 
 /** Paths cited as evidence but produced locally (gitignored). */
 const EPHEMERAL_EVIDENCE_PATHS = new Set([
@@ -193,7 +223,7 @@ function backtickTokens(line) {
  */
 export function auditRegisterPaths(root = repoRoot(), options = {}) {
   const strictBasenames = options.strictBasenames ?? true;
-  const files = options.files ?? REGISTER_FILES;
+  const files = options.files ?? registerFiles(root);
   /** @type {PathFinding[]} */
   const findings = [];
 

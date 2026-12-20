@@ -6,19 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT, SITE_SRC, REPO_URL } from "./paths.mjs";
-import { writeSamplePages } from "./sample-catalog.mjs";
-
-const ROOT_DOCS = [
-  "README.md",
-  "RELEASE-PLAN.md",
-  "LIMITATIONS.md",
-  "STATUS-COMPLETE.md",
-  "STATUS-COMPLETE-PHASES.md",
-  "STATUS-COMPLETE-PIPELINE.md",
-  "STATUS-COMPLETE-APPS.md",
-  "STATUS-SOFTWARE.md",
-  "STATUS-HARDWARE.md"
-];
+import { ROOT_DOCS, writeSamplePages } from "./sample-catalog.mjs";
 
 const EXCLUDE_DOCS = new Set([]);
 
@@ -33,15 +21,7 @@ const GITHUB_TOP = new Set([
   "site",
   "release",
   "node_modules",
-  "STATUS-COMPLETE.md",
-  "STATUS-COMPLETE-PHASES.md",
-  "STATUS-COMPLETE-PIPELINE.md",
-  "STATUS-COMPLETE-APPS.md",
-  "STATUS-SOFTWARE.md",
-  "STATUS-HARDWARE.md",
-  "RELEASE-PLAN.md",
-  "LIMITATIONS.md",
-  "README.md"
+  ...ROOT_DOCS,
 ]);
 
 function ensureDir(dir) {

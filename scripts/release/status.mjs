@@ -10,6 +10,7 @@ import {
   soakItems,
 } from "./common.mjs";
 import { gateStatus } from "../checks/status.mjs";
+import { TASKS_FILE, taskRows } from "../doc-audit/tasklines.mjs";
 
 const defaultRoot = rootFrom(import.meta.url);
 
@@ -47,23 +48,17 @@ function ciWires(root, commands) {
 
 export function calculate(root = defaultRoot) {
   const records = evidence(root);
-  const softwareRegister = readFileSync(
-    join(root, "STATUS-SOFTWARE.md"),
-    "utf8",
+  // Soaks are found by title, hardware campaigns by name; done ones are not open.
+  const tasks = taskRows(
+    readFileSync(join(root, TASKS_FILE), "utf8"),
+    TASKS_FILE,
   );
-  const hardwareRegister = readFileSync(
-    join(root, "STATUS-HARDWARE.md"),
-    "utf8",
-  );
+  const unfinished = tasks.filter((task) => task.status !== "done");
   const openSoftware = soakItems
-    .filter(([, label]) =>
-      softwareRegister
-        .split("\n")
-        .some((line) => line.startsWith(`| ${label} |`)),
-    )
+    .filter(([, label]) => unfinished.some((task) => task.title === label))
     .map(([id]) => id);
   const openHardware = requiredHardware.filter((id) =>
-    hardwareRegister.split("\n").some((line) => line.startsWith(`| ${id} |`)),
+    unfinished.some((task) => task.id === id),
   );
   const campaign = readJson(
     join(root, "conformance/sim-campaign/artifacts/report.json"),

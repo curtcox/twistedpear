@@ -246,7 +246,7 @@ the authorised-flood adversary) now live in
 
 The phases are tracked as `SYNC-2-LOOPBACK`, `SYNC-3-LXMF`,
 `SYNC-4-PLANES`, `SYNC-5-HOSTILE`, and `SYNC-6-COOKBOOK` in the
-[software backlog](../STATUS-SOFTWARE.md), chained in delivery order. The LXMF phase also
+[software backlog](../TASKS.md), chained in delivery order. The LXMF phase also
 depends on the already-complete scoped-egress enforcement rather than inventing a second
 authorization path.
 

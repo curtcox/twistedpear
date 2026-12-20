@@ -8,7 +8,7 @@ register: complete
 
 Companion index: [STATUS-COMPLETE.md](STATUS-COMPLETE.md). This file holds **Phase 2 onward** — interface layer through desktop host, web, handbook, packages inventory, and cross-cutting software evidence.
 
-Open software work: [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md). Device/account-gated work: [STATUS-HARDWARE.md](STATUS-HARDWARE.md).
+Open software work: [TASKS.md](TASKS.md). Device/account-gated work: [STATUS-HARDWARE.md](STATUS-HARDWARE.md).
 
 Last audited: 2026-08-05.
 

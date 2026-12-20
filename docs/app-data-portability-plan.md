@@ -233,7 +233,7 @@ Phases 1 and 2 ship today, described in
 chrome and can slip without stranding them.
 
 The remaining work is `DATA-3-CHROME`, `DATA-4-MIGRATION`, and `DATA-5-RECOVERY` in the
-[software backlog](../STATUS-SOFTWARE.md). `DATA-4-MIGRATION` remains independent as the
+[software backlog](../TASKS.md). `DATA-4-MIGRATION` remains independent as the
 table requires, while recovery-word presentation waits only for the archive format.
 
 ## 10. What this deliberately does not do

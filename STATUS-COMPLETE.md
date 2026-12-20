@@ -10,7 +10,7 @@ Companion to [archive/design/plan-v0.md](archive/design/plan-v0.md). This docume
 by automated tests or conformance suites in CI. Each item cites the evidence to re-run or inspect.
 
 This is an evidence archive, not a backlog. Open software work is tracked in
-[STATUS-SOFTWARE.md](STATUS-SOFTWARE.md); device-, account-, and real-network-gated work is
+[TASKS.md](TASKS.md); device-, account-, and real-network-gated work is
 tracked in [STATUS-HARDWARE.md](STATUS-HARDWARE.md).
 
 Last audited: 2026-08-20.
@@ -66,7 +66,7 @@ inside the file-size budget.
 
 ## Closed software work
 
-Rows `work:done` appends when closing [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md) items.
+Rows `work:done` appends when closing [TASKS.md](TASKS.md) items.
 
 | ID                               | Status | Item                                                                                     | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                          | Verify                                                                                                                            |
 | -------------------------------- | ------ | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

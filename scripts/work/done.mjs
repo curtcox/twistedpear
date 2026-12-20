@@ -5,15 +5,8 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { repoRoot } from "../doc-audit/repo-root.mjs";
 import { loadMetadata, loadWork, saveMetadata } from "./lib.mjs";
-import {
-  appendRow,
-  byColumn,
-  formatFiles,
-  readDoc,
-  removeRow,
-  setCell,
-  writeDoc,
-} from "./table.mjs";
+import { formatFiles, readDoc, setCell, writeDoc } from "./table.mjs";
+import { editTasks, isTasklinesFile } from "../doc-audit/tasklines.mjs";
 import { appendEvent } from "./journal.mjs";
 import { auditNudge } from "./audit-clock.mjs";
 import { listFlag, parseFlags } from "./render.mjs";
@@ -24,16 +17,6 @@ import { listFlag, parseFlags } from "./render.mjs";
  * index prose runbooks that stay where they are, and RELEASE-PLAN gates are
  * statements inside the plan — both flip in place.
  */
-const CLOSE_POLICY = {
-  "STATUS-SOFTWARE.md": "STATUS-COMPLETE.md",
-  "STATUS-HARDWARE.md": null,
-  "STATUS-COMPLETE.md": null,
-  "STATUS-COMPLETE-PHASES.md": null,
-  "STATUS-COMPLETE-PIPELINE.md": null,
-  "STATUS-COMPLETE-APPS.md": null,
-  "RELEASE-PLAN.md": null,
-};
-
 const USAGE = `
 npm run work:done -- --id=<ID> --evidence=<path,path> [options]
 
@@ -41,7 +24,10 @@ npm run work:done -- --id=<ID> --evidence=<path,path> [options]
   --from-log=<path>        accept an evidence log produced by an earlier run
   --allow-unverified       skip verification; requires --reason
   --reason="<text>"        why verification was not executed
-  --no-move                close in place instead of moving the row
+
+A work-list task is ticked in place with \`tasklines done\`, which adds today's
+date and an "Evidence:" note. Finished tasks stay in TASKS.md as the record
+until \`npx tasklines archive\` moves them to TASKS-done.md.
 `;
 
 /**
@@ -131,7 +117,7 @@ export function closeWork(flags, root = repoRoot()) {
   );
   if (unavailable.length > 0) {
     throw new Error(
-      `${id} requires ${unavailable.map((blocker) => blocker.ref).join(", ")}, which work/resources.json marks unavailable — mark it available (with an "acquired" date) before closing`,
+      `${id} requires ${unavailable.map((blocker) => blocker.ref).join(", ")}, whose #resource task in TASKS.md is not ticked — tick it (npx tasklines done res-<token>) once you have it, then close this`,
     );
   }
 
@@ -182,33 +168,26 @@ export function closeWork(flags, root = repoRoot()) {
     digest = fingerprint(log, root, false);
   }
 
-  const target = flags["no-move"] === true ? null : CLOSE_POLICY[item.file];
-  /** @type {string[]} */
-  const touched = [item.file];
-
-  if (target) {
-    const source = removeRow(readDoc(root, item.file), id);
-    writeDoc(root, item.file, source.text);
-    const cells = byColumn(source.cells, source.columns);
-    const title = cells.Item ?? cells.Gate ?? cells.Needs ?? id;
-    writeDoc(
+  const touched = [];
+  if (isTasklinesFile(item.file)) {
+    editTasks(
       root,
-      target,
-      appendRow(readDoc(root, target), {
-        ID: id,
-        Status: "done",
-        Item: title,
-        Evidence: evidence.map(evidenceCell).join(", "),
-        Verify: `\`${verify}\``,
-      }),
+      [
+        "done",
+        id,
+        "--note",
+        `Evidence: ${evidence.map(evidenceCell).join(", ")}`,
+      ],
+      item.file,
     );
-    touched.push(target);
   } else {
+    // A ledger row: the finished-work tables keep their table format.
     writeDoc(
       root,
       item.file,
       setCell(readDoc(root, item.file), id, "Status", "done"),
     );
+    touched.push(item.file);
   }
 
   const metadata = loadMetadata(root);

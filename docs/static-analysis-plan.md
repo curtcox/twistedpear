@@ -20,7 +20,7 @@ repository setting that depends on that evidence.
 
 The five steps are tracked as `SA-CI-AGGREGATE`, `SA-BRANCH-PROTECTION`,
 `SA-NIGHTLY-ADVISORY`, `SA-CARGO-DEPENDABOT`, and `SA-BLAME-IGNORE` in the **blocked
-backlog** of [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md), all waiting on the `repo-admin`
+backlog** of [TASKS.md](../TASKS.md), all waiting on the `repo-admin`
 resource: none of them can be reached from an ordinary local validation run.
 
 1. Push this checkout and obtain a successful aggregate CI run. Confirm its sticky PR

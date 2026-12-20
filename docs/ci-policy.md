@@ -7,7 +7,7 @@ register: none
 -->
 
 How TwistedPear CI tiers map to phase plan exits. Companion to
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) and [.github/workflows/](../.github/workflows/).
+[TASKS.md](../TASKS.md) and [.github/workflows/](../.github/workflows/).
 
 ## Pull request gates (ci.yml)
 

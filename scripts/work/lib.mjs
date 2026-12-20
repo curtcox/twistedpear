@@ -1,8 +1,9 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { repoRoot } from "../doc-audit/repo-root.mjs";
 import { loadAllRegisterRows } from "../doc-audit/register.mjs";
+import { TASKS_FILE, taskResources } from "../doc-audit/tasklines.mjs";
 import { CHECKS_FILE, gateStatus } from "../checks/status.mjs";
 import {
   byColumn,
@@ -44,7 +45,8 @@ export const ACTIONABLE_STATUSES = new Set(["open"]);
 export const STATUSES = new Set(["done", "open", "planned", "deferred"]);
 
 export const METADATA_FILE = "work/metadata.json";
-export const RESOURCES_FILE = "work/resources.json";
+/** Resources are `#resource` tasks in the work list. */
+export const RESOURCES_FILE = TASKS_FILE;
 export const HISTORY_FILE = "work/history.jsonl";
 
 /**
@@ -169,10 +171,14 @@ export function loadMetadata(root = repoRoot()) {
 
 /**
  * @param {string} root
- * @returns {{ version: number; resources: Record<string, { available: boolean; note?: string }> }}
+ * @returns {{ version: number; resources: Record<string, { available: boolean; note?: string; task?: string; line?: number }> }}
  */
 export function loadResources(root = repoRoot()) {
-  return readJson(join(root, RESOURCES_FILE), { version: 1, resources: {} });
+  const file = join(root, RESOURCES_FILE);
+  const resources = existsSync(file)
+    ? taskResources(readFileSync(file, "utf8"))
+    : {};
+  return { version: 1, resources };
 }
 
 /**
@@ -359,9 +365,11 @@ export function loadWork(root = repoRoot()) {
     const verify = meta?.verify ?? "";
     items.push({
       ...row,
-      title: titles.get(row.id) ?? row.id,
+      title: row.title ?? titles.get(row.id) ?? row.id,
       type: meta?.type ?? "",
-      requires: meta?.requires ?? [],
+      // Work-list tasks carry their own dependencies (after:, needs:); only
+      // the finished-work ledgers still keep them in metadata.
+      requires: row.requires ?? meta?.requires ?? [],
       verify,
       added: meta?.added ?? "",
       completed: meta?.completed,
@@ -393,7 +401,7 @@ export function loadWork(root = repoRoot()) {
  * STATUS-COMPLETE use "Item", RELEASE-PLAN uses "Gate", STATUS-HARDWARE uses
  * "Needs". Read whichever the table declares.
  * @param {string} root
- * @param {{ id: string; file: string }[]} rows
+ * @param {{ id: string; file: string; title?: string }[]} rows
  * @returns {Map<string, string>}
  */
 function loadTitles(root, rows) {
@@ -401,7 +409,8 @@ function loadTitles(root, rows) {
   /** @type {Map<string, string>} */
   const titles = new Map();
 
-  for (const file of new Set(rows.map((row) => row.file))) {
+  const tableFiles = rows.filter((row) => row.title === undefined);
+  for (const file of new Set(tableFiles.map((row) => row.file))) {
     const text = readFileSync(join(root, file), "utf8");
     const lines = text.split("\n");
     for (const table of parseTables(text)) {
@@ -450,7 +459,10 @@ export function blockersFor(item, index, resources) {
     const dependency = index.get(ref);
     if (!dependency) {
       blockers.push({ kind: "missing", ref, reason: `unknown item ${ref}` });
-    } else if (dependency.status !== "done") {
+    } else if (
+      dependency.status !== "done" &&
+      dependency.status !== "cancelled"
+    ) {
       blockers.push({
         kind: "item",
         ref,

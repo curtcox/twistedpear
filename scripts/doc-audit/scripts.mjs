@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { repoRoot } from "./repo-root.mjs";
-import { REGISTER_FILES } from "./paths.mjs";
+import { registerFiles } from "./paths.mjs";
 
 /** @typedef {{ file: string; line: number; script: string; reason?: string }} ScriptFinding */
 
@@ -83,7 +83,7 @@ function classifyUnknownScript(scripts, rel, line, index) {
  * @returns {ScriptFinding[]}
  */
 export function auditRegisterScripts(root = repoRoot(), options = {}) {
-  const files = options.files ?? REGISTER_FILES;
+  const files = options.files ?? registerFiles(root);
   const scripts = rootScripts(root);
   /** @type {ScriptFinding[]} */
   const findings = [];

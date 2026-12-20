@@ -4,9 +4,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 /**
- * A throwaway git repo shaped like the real one: the register files the
- * audit reads, plus the work/ sidecar. Needed because the interesting cases are
- * all failures, and the real repo is (by design) always in the passing state.
+ * A throwaway git repo shaped like the real one: the finished-work ledgers, the
+ * Tasklines work list (TASKS.md), and the work/ sidecar. Needed because the
+ * interesting cases are all failures, and the real repo is (by design) always
+ * in the passing state.
+ *
+ * Tests describe rows, metadata and resources separately, as the registry did
+ * before the work list moved to TASKS.md. The fixture renders them the way the
+ * real repo now stores them: a row's `requires` become `after:`/`needs:` on its
+ * task, and resources become `#resource` tasks.
  */
 export class WorkFixture {
   constructor() {
@@ -15,9 +21,14 @@ export class WorkFixture {
     this.git("init", "-q", ".");
     this.git("config", "user.email", "fixture@example.com");
     this.git("config", "user.name", "fixture");
-    this.registers({});
-    this.metadata({});
-    this.resources({});
+    /** @type {Record<string, { status: string; title?: string }>} */
+    this.rows = {};
+    /** @type {Record<string, any>} */
+    this.items = {};
+    /** @type {Record<string, { available: boolean; note?: string }>} */
+    this.declared = {};
+    for (const ledger of LEDGERS) this.write(ledger, emptyLedger());
+    this.render();
   }
 
   /** @param {...string} args */
@@ -51,43 +62,46 @@ export class WorkFixture {
   }
 
   /**
+   * Open work, as tasks in TASKS.md. Rows for a ledger file go into its table.
    * @param {Record<string, { status: string; title?: string }>} rows
    * @param {string} [file]
    */
-  registers(rows, file = "STATUS-SOFTWARE.md") {
-    const others = [
-      "STATUS-COMPLETE.md",
-      "STATUS-COMPLETE-PHASES.md",
-      "STATUS-COMPLETE-PIPELINE.md",
-      "STATUS-COMPLETE-APPS.md",
-      "STATUS-HARDWARE.md",
-      "RELEASE-PLAN.md",
-    ];
-    for (const other of others) {
-      if (other === file) continue;
-      this.write(other, emptyRegister());
+  registers(rows, file = "TASKS.md") {
+    if (LEDGERS.includes(file)) {
+      this.write(file, ledger(rows));
+      return;
     }
-    if (!others.includes(file)) this.write("STATUS-SOFTWARE.md", table(rows));
-    else {
-      this.write("STATUS-SOFTWARE.md", emptyRegister());
-      this.write(file, table(rows));
-    }
+    this.rows = rows;
+    this.render();
   }
 
   /** @param {Record<string, any>} items */
   metadata(items) {
-    this.write(
-      "work/metadata.json",
-      `${JSON.stringify({ version: 1, items }, null, 2)}\n`,
-    );
+    this.items = items;
+    this.render();
   }
 
-  /** @param {Record<string, any>} resources */
+  /** @param {Record<string, { available: boolean; note?: string }>} resources */
   resources(resources) {
+    this.declared = resources;
+    this.render();
+  }
+
+  /** Write TASKS.md and work/metadata.json from the current rows, items and resources. */
+  render() {
+    /** @type {Record<string, any>} */
+    const stored = {};
+    for (const [id, entry] of Object.entries(this.items)) {
+      // A task's requires live in TASKS.md; only ledger items keep them here.
+      const rest = { ...entry };
+      delete rest.requires;
+      stored[id] = id in this.rows ? rest : entry;
+    }
     this.write(
-      "work/resources.json",
-      `${JSON.stringify({ version: 1, resources }, null, 2)}\n`,
+      "work/metadata.json",
+      `${JSON.stringify({ version: 1, items: stored }, null, 2)}\n`,
     );
+    this.write("TASKS.md", tasks(this.rows, this.items, this.declared));
   }
 
   /** @param {object[]} events */
@@ -103,8 +117,15 @@ export class WorkFixture {
   }
 }
 
+const LEDGERS = [
+  "STATUS-COMPLETE.md",
+  "STATUS-COMPLETE-PHASES.md",
+  "STATUS-COMPLETE-PIPELINE.md",
+  "STATUS-COMPLETE-APPS.md",
+];
+
 /** @returns {string} */
-function emptyRegister() {
+function emptyLedger() {
   return "# Fixture\n\n| ID  | Status | Item | Evidence | Verify |\n| --- | ------ | ---- | -------- | ------ |\n";
 }
 
@@ -112,7 +133,7 @@ function emptyRegister() {
  * @param {Record<string, { status: string; title?: string }>} rows
  * @returns {string}
  */
-function table(rows) {
+function ledger(rows) {
   const lines = [
     "# Fixture",
     "",
@@ -121,6 +142,41 @@ function table(rows) {
   ];
   for (const [id, row] of Object.entries(rows)) {
     lines.push(`| ${id} | ${row.status} | ${row.title ?? id} | — | \`true\` |`);
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+const BOX = { done: "x", "in-progress": "/", cancelled: "-" };
+
+/**
+ * @param {Record<string, { status: string; title?: string }>} rows
+ * @param {Record<string, any>} items
+ * @param {Record<string, { available: boolean; note?: string }>} declared
+ * @returns {string}
+ */
+function tasks(rows, items, declared) {
+  const lines = ["# Fixture: work", "", "## Backlog", ""];
+  for (const [id, row] of Object.entries(rows)) {
+    const requires = items[id]?.requires ?? [];
+    const after = requires.filter((ref) => !ref.startsWith("res:"));
+    const needs = requires
+      .filter((ref) => ref.startsWith("res:"))
+      .map((ref) => ref.slice(4));
+    const fields = [`^${id}`];
+    if (after.length) fields.push(`after:${after.join(",")}`);
+    if (needs.length) fields.push(`needs:${needs.join(",")}`);
+    if (row.status === "planned" || row.status === "deferred") {
+      fields.push(`#${row.status}`);
+    }
+    const box = BOX[row.status] ?? " ";
+    lines.push(`- [${box}] ${row.title ?? id} ${fields.join(" ")}`);
+  }
+  lines.push("", "## Resources", "");
+  for (const [token, resource] of Object.entries(declared)) {
+    const box = resource.available === true ? "x" : " ";
+    lines.push(
+      `- [${box}] ${resource.note ?? token} ^res-${token} gives:${token} #resource`,
+    );
   }
   return `${lines.join("\n")}\n`;
 }

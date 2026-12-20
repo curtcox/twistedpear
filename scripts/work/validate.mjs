@@ -20,7 +20,9 @@ const ITEM_KEYS = new Set([
   "notes",
   "unattended",
 ]);
-const REQUIRED_KEYS = ["type", "requires", "verify", "added"];
+// `requires` is optional: work-list tasks write their dependencies in TASKS.md
+// (after:, needs:), and auditDependencySource in check.mjs refuses a copy here.
+const REQUIRED_KEYS = ["type", "verify", "added"];
 const ID_PATTERN = /^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const RESOURCE_PATTERN = /^res:[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -146,9 +148,6 @@ export function validateResourcesShape(root = repoRoot()) {
     }
     if (entry.note !== undefined && typeof entry.note !== "string") {
       problems.push(`${at}: note must be a string`);
-    }
-    if (entry.acquired !== undefined && !DATE_PATTERN.test(entry.acquired)) {
-      problems.push(`${at}: acquired must be YYYY-MM-DD`);
     }
   }
 

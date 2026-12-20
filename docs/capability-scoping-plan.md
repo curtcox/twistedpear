@@ -188,7 +188,7 @@ only half-shipped.
 ## 6. Registering this work
 
 All twelve IDs above are filed as rows in the **Backlog** table of
-`STATUS-SOFTWARE.md`, with the types and `--requires` chains the Phase tables state.
+`TASKS.md`, with the types and `--requires` chains the Phase tables state.
 `npm run work:next` walks them in that order; close each with `npm run work:done`
 ([work tracking](work-tracking.md)). Rows land via `work:add`, never by hand.
 

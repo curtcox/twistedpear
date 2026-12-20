@@ -67,7 +67,7 @@ messages" and a current-usage bar.
 > other. That means a message left with one server is only collectable from that server.
 > Communities that need a meshed store should run the reference `lxmd` software instead.
 > See [docs/propagation-node.md](../docs/propagation-node.md) and
-> [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md).
+> [TASKS.md](../TASKS.md).
 
 > **⚠️ Works, with limits — multipart propagation.** A host can split a bounded payload into
 > independently held messages and resume/reassemble them after reconnecting. The default

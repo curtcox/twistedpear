@@ -15,7 +15,8 @@ import {
 import { editorSeeds } from "./editor-seeds.mjs";
 
 const PUBLISHED_DIRS = ["authors", "cookbook", "docs", "guide", "specs"];
-const ROOT_DOCS = [
+/** Root-level documents published on the site; stage.mjs reuses this list. */
+export const ROOT_DOCS = [
   "README.md",
   "RELEASE-PLAN.md",
   "LIMITATIONS.md",
@@ -23,7 +24,7 @@ const ROOT_DOCS = [
   "STATUS-COMPLETE-PHASES.md",
   "STATUS-COMPLETE-PIPELINE.md",
   "STATUS-COMPLETE-APPS.md",
-  "STATUS-SOFTWARE.md",
+  "TASKS.md",
   "STATUS-HARDWARE.md",
 ];
 

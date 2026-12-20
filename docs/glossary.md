@@ -234,9 +234,10 @@ publisher** is one the user added to their own trust list; trust never skips
 capability review.
 
 **Register (tp-doc)** — the `register:` field of a `tp-doc` header, naming
-which status register owns the document's claims: `none`, `complete`
-(STATUS-COMPLETE), `software` (STATUS-SOFTWARE), `hardware` (STATUS-HARDWARE),
-or `release` (RELEASE-PLAN).
+which register owns the document's claims: `none`, `complete`
+(STATUS-COMPLETE), `work` (TASKS.md itself), `software` (the software work in
+TASKS.md), `hardware` (STATUS-HARDWARE and the Hardware tasks), or `release`
+(RELEASE-PLAN and the Release gates tasks).
 
 **Resource** — Reticulum's control-plane mechanism for transferring
 larger-than-packet payloads over a link; also the slowest fetch path and the

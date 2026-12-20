@@ -55,7 +55,7 @@ app platforms, gatekeeper-free distribution, local-first software — is
 
 No, and not yet for anything that matters. Three disjoint registers tell you exactly where
 it stands: [STATUS-COMPLETE.md](../STATUS-COMPLETE.md) for what is built and reproducible,
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) for open software work, and
+[TASKS.md](../TASKS.md) for open software work, and
 [STATUS-HARDWARE.md](../STATUS-HARDWARE.md) for work gated on devices, accounts, or a real
 network. Known costs of the design are catalogued in [LIMITATIONS.md](../LIMITATIONS.md),
 and the gates to a first release are in [RELEASE-PLAN.md](../RELEASE-PLAN.md).
@@ -436,7 +436,7 @@ Any combination of hub, extra `tp node`s, desktop, iOS simulator, and Android em
 
 [mac-validation.md](mac-validation.md) is the staged runbook, up to and including the
 plan-duration soaks that remain the open release-qualification items in
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md). Release commands are not ordinary validation —
+[TASKS.md](../TASKS.md). Release commands are not ordinary validation —
 they start long-lived processes and edit evidence registers — so run them only for an
 explicit release task.
 

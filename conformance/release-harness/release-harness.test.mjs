@@ -40,17 +40,29 @@ function fixture() {
   );
   writeFileSync(join(root, "STATUS-COMPLETE.md"), "# Complete\n");
   writeFileSync(
-    join(root, "STATUS-HARDWARE.md"),
-    "| H1 | phone | 2 | test |\n",
-  );
-  writeFileSync(
-    join(root, "STATUS-SOFTWARE.md"),
-    "| Link keepalive soak | short | long |\n",
+    join(root, "TASKS.md"),
+    "# Fixture: work\n\n- [ ] Link keepalive soak ^RQ-LINK\n- [ ] 1 Android phone ^H1\n",
   );
   return root;
 }
 
 describe("release driver", () => {
+  test("counts open soaks by title and open hardware by name", () => {
+    const root = fixture();
+    expect(calculate(root).registers).toMatchObject({
+      openSoftware: ["link-keepalive"],
+      openHardware: ["H1"],
+    });
+    writeFileSync(
+      join(root, "TASKS.md"),
+      "# Fixture: work\n\n- [x] Link keepalive soak ^RQ-LINK done:2026-12-01\n- [x] 1 Android phone ^H1 done:2026-12-01\n",
+    );
+    expect(calculate(root).registers).toMatchObject({
+      openSoftware: [],
+      openHardware: [],
+    });
+  });
+
   test("reports S1 as the single next action after a complete harness", () => {
     const state = calculate(fixture());
     expect(state.stages[0]).toBe(true);
@@ -178,7 +190,7 @@ describe("evidence recorder", () => {
     ).toContain("enrollment submitted");
   });
 
-  test("records, archives, and strikes a passed hardware row", () => {
+  test("records, archives, and notes a pass on the hardware task", () => {
     const root = fixture();
     writeFileSync(join(root, "h1.log"), "device session passed\n");
     record({
@@ -188,8 +200,8 @@ describe("evidence recorder", () => {
       log: "h1.log",
       at: "2026-07-19T00:00:00.000Z",
     });
-    expect(readFileSync(join(root, "STATUS-HARDWARE.md"), "utf8")).toContain(
-      "~~H1~~",
+    expect(readFileSync(join(root, "TASKS.md"), "utf8")).toMatch(
+      /^- \[ \] 1 Android phone \^H1\n {2}Passed: \[evidence\]\(release\/evidence\/[^)]+\.json\)$/m,
     );
     expect(readFileSync(join(root, "STATUS-COMPLETE.md"), "utf8")).toContain(
       "hardware:H1",

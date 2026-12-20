@@ -220,7 +220,7 @@ finished.
 Phase 4 is the only one that can break a shipped app, and the `minHostApi` gate is what
 stops it.
 
-The remaining phase is tracked as `AX-6-FOCUS` in the [software backlog](../STATUS-SOFTWARE.md). Phases 3–5 (`AX-3-TREE`, `AX-4-VALIDATE`, `AX-5-RATCHET`) are implemented.
+The remaining phase is tracked as `AX-6-FOCUS` in the [software backlog](../TASKS.md). Phases 3–5 (`AX-3-TREE`, `AX-4-VALIDATE`, `AX-5-RATCHET`) are implemented.
 
 ## 11. Open questions
 

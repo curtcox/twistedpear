@@ -7,7 +7,7 @@ register: none
 -->
 
 Every feature this guide marks as incomplete, in one place. This appendix is a reading
-aid; the authoritative registers are [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md),
+aid; the authoritative registers are [TASKS.md](../TASKS.md),
 [STATUS-HARDWARE.md](../STATUS-HARDWARE.md), and [LIMITATIONS.md](../LIMITATIONS.md).
 Where those disagree with this page, they win.
 

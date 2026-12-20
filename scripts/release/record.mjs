@@ -9,6 +9,7 @@ import {
 import { dirname, join, relative, resolve } from "node:path";
 import { rootFrom, safeId, soakItems } from "./common.mjs";
 import { applicationFingerprint, currentBranch } from "./soak-guard.mjs";
+import { TASKS_FILE, editTasks, taskRows } from "../doc-audit/tasklines.mjs";
 
 const defaultRoot = rootFrom(import.meta.url);
 
@@ -40,17 +41,27 @@ function replaceAtomic(path, text) {
   renameSync(tmp, path);
 }
 
-function strikeRow(text, label, evidencePath) {
-  const lines = text.split("\n");
-  const index = lines.findIndex(
-    (line) => line.startsWith("|") && line.includes(`| ${label} |`),
+/**
+ * Note a pass on the task it qualifies, through tasklines so the edit is read
+ * back. The task stays open: closing it is work:done's job, which runs the
+ * verification and journals the close.
+ * @param {string} root
+ * @param {{ id?: string; title?: string }} target
+ * @param {string} evidencePath
+ */
+function notePass(root, target, evidencePath) {
+  const tasks = taskRows(
+    readFileSync(join(root, TASKS_FILE), "utf8"),
+    TASKS_FILE,
   );
-  if (index < 0)
-    throw new Error(`could not find open register row for ${label}`);
-  lines[index] = lines[index]
-    .replace(`| ${label} |`, `| ~~${label}~~ |`)
-    .replace(/\|\s*$/, `— **passed** ([evidence](${evidencePath})) |`);
-  return lines.join("\n");
+  const task = tasks.find((row) =>
+    target.id ? row.id === target.id : row.title === target.title,
+  );
+  if (!task || task.status === "done")
+    throw new Error(
+      `could not find an open task for ${target.id ?? target.title} in ${TASKS_FILE}`,
+    );
+  editTasks(root, ["note", task.id, `Passed: [evidence](${evidencePath})`]);
 }
 
 export function record({
@@ -107,24 +118,15 @@ export function record({
     complete += `| ${id} | ${at} | [record](release/evidence/${filename}) · [log](${recordValue.log}) | ${note.replaceAll("|", "\\|")} |\n`;
   replaceAtomic(completePath, complete);
 
-  let register;
-  let label;
-  if (id.startsWith("hardware:H")) {
-    register = join(root, "STATUS-HARDWARE.md");
-    label = id.slice("hardware:".length);
-  } else if (id.startsWith("soak:")) {
-    register = join(root, "STATUS-SOFTWARE.md");
-    label = soakItems.find(([slug]) => slug === id.slice("soak:".length))?.[1];
+  const evidencePath = `release/evidence/${filename}`;
+  if (id.startsWith("hardware:H"))
+    notePass(root, { id: id.slice("hardware:".length) }, evidencePath);
+  else if (id.startsWith("soak:")) {
+    const title = soakItems.find(
+      ([slug]) => slug === id.slice("soak:".length),
+    )?.[1];
+    if (title) notePass(root, { title }, evidencePath);
   }
-  if (register && label)
-    replaceAtomic(
-      register,
-      strikeRow(
-        readFileSync(register, "utf8"),
-        label,
-        `release/evidence/${filename}`,
-      ),
-    );
   return evidenceFile;
 }
 

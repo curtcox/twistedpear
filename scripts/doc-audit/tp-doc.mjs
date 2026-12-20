@@ -13,6 +13,7 @@ const REGISTERS = new Set([
   "software",
   "hardware",
   "release",
+  "work",
   "none",
 ]);
 

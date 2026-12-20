@@ -12,7 +12,7 @@ Companion index: [STATUS-COMPLETE.md](STATUS-COMPLETE.md). This file holds
 
 Also see [STATUS-COMPLETE-PIPELINE.md](STATUS-COMPLETE-PIPELINE.md).
 
-Open software work: [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md). Device/account-gated work: [STATUS-HARDWARE.md](STATUS-HARDWARE.md).
+Open software work: [TASKS.md](TASKS.md). Device/account-gated work: [STATUS-HARDWARE.md](STATUS-HARDWARE.md).
 
 Last audited: 2026-08-21.
 

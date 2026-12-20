@@ -1,3 +1,4 @@
+import { REGISTER_DOC_PATHS } from "./lifecycle-rules.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { repoRoot, trackedMarkdownPaths } from "./repo-root.mjs";
@@ -23,19 +24,12 @@ const PLANNED_HEADING =
   /^#{2,6}\s+(phasing|roadmap|delivery sequence|sequencing|future work|remaining work|next steps|open questions|to ?do|planned work|proposed work|phase exit checklists)\s*$/i;
 
 /**
- * The four status registers are the sanctioned exception: they are deliberately disjoint
- * ledgers of done / open / gated work, indexed from docs/README.md, and predate the
- * live-vs-plan file split.
+ * The register documents are the sanctioned exception: deliberately disjoint
+ * records of done, open and gated work, indexed from docs/README.md, which
+ * predate the live-vs-plan file split. The list is declared once, in
+ * lifecycle-rules.mjs.
  */
-const REGISTER_PATHS = new Set([
-  "STATUS-COMPLETE.md",
-  "STATUS-COMPLETE-PHASES.md",
-  "STATUS-COMPLETE-PIPELINE.md",
-  "STATUS-COMPLETE-APPS.md",
-  "STATUS-SOFTWARE.md",
-  "STATUS-HARDWARE.md",
-  "RELEASE-PLAN.md",
-]);
+const REGISTER_PATHS = new Set(REGISTER_DOC_PATHS);
 
 /** @typedef {{ path: string; message: string }} Finding */
 

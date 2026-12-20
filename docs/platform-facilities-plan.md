@@ -8,7 +8,7 @@ register: software
 
 **This document describes planned work, not current behaviour.** What ships today is in
 [STATUS-COMPLETE.md](../STATUS-COMPLETE.md); what is
-open and gates the release is in [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md); what is
+open and gates the release is in [TASKS.md](../TASKS.md); what is
 known-limited is in [LIMITATIONS.md](../LIMITATIONS.md). These facilities are now tracked
 as ordinary backlog, but none is a release-qualification item.
 
@@ -306,7 +306,7 @@ The remaining proposals are tracked as `FAC-LAUNCH-TRIGGERS`, `FAC-SHARED-LIBS`,
 `FAC-PEER-PICKER`, `FAC-GOLDEN-SNAPSHOTS`, `FAC-DEVNET`, `FAC-CAP-MINIMIZER`, and
 `FAC-CRASH-REPORTS`. Golden snapshots wait for the accessibility-tree artifact, and crash
 reports wait for the sealed-trace privacy model. All rows live in the
-[software backlog](../STATUS-SOFTWARE.md) and do not gate v1.
+[software backlog](../TASKS.md) and do not gate v1.
 
 ## Deliberately not proposed
 

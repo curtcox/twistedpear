@@ -53,7 +53,7 @@ at the point where you would try to use it.
 
 Every marked item is also collected in [Appendix: feature status](appendix-feature-status.md),
 so you can scan the whole list without reading the guide. The authoritative registers
-behind that appendix are [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) (open software work),
+behind that appendix are [TASKS.md](../TASKS.md) (open software work),
 [STATUS-HARDWARE.md](../STATUS-HARDWARE.md) (device- and account-gated work), and
 [LIMITATIONS.md](../LIMITATIONS.md) (permanent design trade-offs).
 

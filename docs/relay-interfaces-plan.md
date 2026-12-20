@@ -55,5 +55,5 @@ on treating them as already run.
 
 Record device/OS versions, interface configuration, raw counters, failures, and measured
 limits in the matching hardware-status row and `LIMITATIONS.md`. If a trial exposes a
-software defect, add the defect to `STATUS-SOFTWARE.md`; do not weaken framing,
+software defect, add the defect to `TASKS.md` with `npm run work:add`; do not weaken framing,
 capability, direction, policy, budget, or attribution checks to make the trial pass.

@@ -88,7 +88,7 @@ describe("red gates become work items", () => {
       {
         id: "RQ-DESKTOP",
         status: "open",
-        file: "STATUS-SOFTWARE.md",
+        file: "TASKS.md",
         line: 32,
         title: "Desktop host soak",
         type: "release-gate",

@@ -28,7 +28,7 @@ For the live/planned split that governs everything outside this tree, see
 
 | Path | Archived | Superseded by / recorded in |
 |---|---|---|
-| [design/plan-v0.md](design/plan-v0.md) | 2026-07-20 | [STATUS-COMPLETE.md](../STATUS-COMPLETE.md), [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md), [STATUS-HARDWARE.md](../STATUS-HARDWARE.md) |
+| [design/plan-v0.md](design/plan-v0.md) | 2026-07-20 | [STATUS-COMPLETE.md](../STATUS-COMPLETE.md), [STATUS-SOFTWARE.md](../TASKS.md), [STATUS-HARDWARE.md](../STATUS-HARDWARE.md) |
 | [design/simulation-implementation-plan.md](design/simulation-implementation-plan.md) | 2026-07-20 | [docs/simulation.md](../docs/simulation.md), [docs/simulation-plan.md](../docs/simulation-plan.md) |
 | [design/freenet-app-execution-options.md](design/freenet-app-execution-options.md) | 2026-08-02 | [decisions/freenet-app-execution.md](decisions/freenet-app-execution.md) closed the question |
 | [decisions/freenet-app-execution.md](decisions/freenet-app-execution.md) | 2026-08-02 | Accepted; current behaviour in [docs/freenet.md](../docs/freenet.md) |
@@ -37,7 +37,7 @@ For the live/planned split that governs everything outside this tree, see
 | [evidence/simulation-validation-2026-07-16.md](evidence/simulation-validation-2026-07-16.md) | 2026-08-02 | [docs/simulation.md](../docs/simulation.md) (status); log is point-in-time evidence |
 | [meta/audit-prompt.md](meta/audit-prompt.md) | 2026-07-20 | [meta/reorg-plan.md](meta/reorg-plan.md) |
 | [meta/reorg-plan.md](meta/reorg-plan.md) | 2026-08-02 | Executed. Rules now stated in [docs/README.md](../docs/README.md) and [AGENTS.md](../AGENTS.md) |
-| [meta/consolidation-plan.md](meta/consolidation-plan.md) | 2026-08-02 | Executed except Phase 7.3, carried in [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) |
+| [meta/consolidation-plan.md](meta/consolidation-plan.md) | 2026-08-02 | Executed except Phase 7.3, carried in [STATUS-SOFTWARE.md](../TASKS.md) |
 | [design/observability-plan.md](design/observability-plan.md) | 2026-08-05 | Executed. Current behaviour in [docs/observability.md](../docs/observability.md) |
 | [design/guida-ui-plan.md](design/guida-ui-plan.md) | 2026-08-20 | Executed. Current behaviour in [docs/guida-ui.md](../docs/guida-ui.md) |
 | [design/web-editor-plan.md](design/web-editor-plan.md) | 2026-08-21 | Executed. Current behaviour in [docs/devstudio.md](../docs/devstudio.md#browser-editor-documentation-site) |

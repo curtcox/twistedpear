@@ -135,7 +135,6 @@
     },
     "APPR-SOURCE-IN-PACKAGE": {
       "type": "feature",
-      "requires": [],
       "verify": "npx vitest run packages/app-registry/test/package-source.test.ts",
       "added": "2026-08-25",
       "notes": "app-approval-risk-plan.md 5.4. Source travels in files, covered by the same per-file sha256 and publisher signature, so a packageHash names the artifact and the reviewable source as one object. Makes ReviewBasis source-read verifiable. New PackageError code beside FILE_HASH_MISMATCH; size budgets in package-format.md 6 are the real cost."
@@ -281,7 +280,6 @@
     },
     "AX-6-FOCUS": {
       "type": "feature",
-      "requires": ["AX-5-RATCHET"],
       "verify": "npm run test:formal && npm run test:widget-parity",
       "added": "2026-08-24",
       "notes": "docs/widget-accessibility-plan.md Phase 6. Derive focus order from laid-out geometry rather than accepting an author-supplied tab index, and regenerate vectors identically."
@@ -330,7 +328,6 @@
     },
     "BUG-DEVSTUDIO-SUBSET-GRANT": {
       "type": "bug",
-      "requires": [],
       "verify": "npm run test:devstudio-loop",
       "added": "2026-08-27",
       "notes": "CI devstudio-loop is red with 'Grant every required capability before launch' at miniapp-host-shared-backends.mjs:507. The fixture installs hello-app declaring storage:kv + lxmf:send, grants only storage:kv, and expects launch to succeed with a runtime DENIED: on send. launchGrantsSatisfyDeclarations requires every non-optional declaration, so an app must mark a capability optional:true to be omittable. The devstudio path cannot express that: validateManifestDraft types capabilities as string[], and validateManifestCapabilities (capabilities.ts:229/240) flattens object entries to bare ids, destroying optional. Note announce.ts:259 also rejects formatVersion !== 1, so v2 manifests are not plumbed end-to-end. Introduced by bb52a11a (2026-08-18), which added the launch gate without updating this fixture. Options: plumb optional + formatVersion 2 through packaging (touches MANIFEST_SIGNING_FIELDS and the announce encoding), rewrite the fixture scenario, or relax the launch gate. Needs a product decision."
@@ -346,21 +343,18 @@
     },
     "BUG-FREENET-ARTIFACT-REPRO": {
       "type": "bug",
-      "requires": [],
       "verify": "npm run build:freenet-contract && git diff --exit-code -- packages/bridge-freenet/contract",
       "added": "2026-08-27",
       "notes": "CI freenet-offline is red at the 'Verify reproducible contract artifacts' step: the committed wasm no longer matches a fresh build. Contract source moved 2026-08-15 (08ffb8c8) and 2026-08-23 (4f7b5616); the artifacts were last regenerated 2026-08-03 (416f3b8e). Underneath that, the artifacts are not portably reproducible at all: they embed /home/runner/.cargo/... absolute paths, so the gate really asserts 'built on a GitHub runner' and no local rebuild can match. Adding --remap-path-prefix for CARGO_HOME and the workspace root does fix portability (verified: no absolute paths, two clean rebuilds byte-identical), but it was reverted in 630f26ab because regenerating the bytes is not a neutral build change. specs/spec-freenet/vectors/{locator,packet-log,propagation-set}-state.json each pin contractArtifact.bytes, sha256Hex and codeHashHex, and codeHash is the key FreenetClient.deriveKey produces — the contract's identity on the Freenet network. Any regeneration changes all three contract addresses and must update those vectors deliberately. Decide whether the contracts may be re-keyed; if not, the gate needs to compare something other than exact bytes."
     },
     "BUG-HANDBOOK-RENDER-TIMEOUT": {
       "type": "bug",
-      "requires": [],
       "verify": "npm run test:handbook",
       "added": "2026-08-27",
       "notes": "After the applet chapter mappings were fixed (abf9451c), test:handbook gets past the catalog check and fails at conformance/handbook/run.mjs:381: waitFor timeout waiting for 'TwistedPear Handbook', state=running, app log 'launched v0.2.0 | broker denied workspace.write'. The handbook manifest declares workspace and the harness grants every declared capability, and the broker registers workspace.write against the 'workspace' capability, so the denial is not explained by the grant set. No CHROME-R8 violation appears in this run, so it is distinct from BUG-CHROME-R8-HANDBOOK, and it fails on the first render rather than on a chapter. Observed locally on a memory-constrained machine against a 20s waitForTreeText budget, so an environmental timeout is not ruled out. miniapp-conformance has had no green run in the last 25 CI runs, so this step has likely not been reached in CI for some time; the CI run on 6098ad46 is the first that should get there."
     },
     "BUG-IOS-CHANNEL-ISOLATION": {
       "type": "bug",
-      "requires": [],
       "verify": "bash conformance/ios-sim/ci-required.sh",
       "added": "2026-08-27",
       "notes": "CI ios-sim reports 'applet apps-channel-isolation on ios: expected pass, got fail'. Green at 156ee3ed and abe1b18f, red at 0beb3bd0 and 6ebd4981, so it regressed in the TRACE-3-REPLAY merge. That change made AppChannelService take a per-host ConfirmationEffects built by createNodeConfirmationEffects(now) on the host clock instead of one process-wide instance on wall time. ConfirmationRateLimiter allows 3 per 10000ms and computes cutoff = now - windowMs, so a host whose now() is not wall-clock milliseconds never expires stamps and rate-limits permanently after three confirmations. Unconfirmed: the applet opens a channel to a non-running app, which should throw CHANNEL_PEER_NOT_RUNNING in requireRunningPeer before any confirmation, so the path to the limiter is not yet established. The applet reports fail for any error whose code is neither CHANNEL_PEER_NOT_RUNNING nor capability-denied, so the iOS bridge may also be dropping the code across serialization. Reproducing needs the iOS simulator suite."
@@ -436,6 +430,11 @@
         "apps/host-desktop/worklet/worklet.bundle"
       ],
       "notes": "bare-pack 1.x -> 2.x (dependabot fe9d40f5) renamed --target <platform> to --host <host>. Both worklet builders still pass --target, so bare-pack bails with UNKNOWN_FLAG: target. Breaks CI harness-install, bare-device, electron-pack, electron-pack-macos and the nightly desktop jobs."
+    },
+    "BUG-WORKLET-BUNDLE-REGEN": {
+      "type": "bug",
+      "verify": "npm run generated:check",
+      "added": "2026-12-20"
     },
     "CAP-ANNOUNCE-SCOPE": {
       "type": "bug",
@@ -634,21 +633,18 @@
     },
     "DATA-3-CHROME": {
       "type": "feature",
-      "requires": ["DATA-2-RESTORE"],
       "verify": "npx vitest run packages/host-core/test/app-data-chrome.test.ts",
       "added": "2026-08-24",
       "notes": "docs/app-data-portability-plan.md Phase 3. Host-owned controls only; no app capability or app-reachable export trigger. Apply SPEC-CHROME R4/R5/R6."
     },
     "DATA-4-MIGRATION": {
       "type": "feature",
-      "requires": [],
       "verify": "npx vitest run packages/app-registry/test/data-version.test.ts packages/miniapp-runtime/test/data-migration.test.ts",
       "added": "2026-08-24",
       "notes": "docs/app-data-portability-plan.md Phase 4. Sign dataVersion, run forward-only migrations before spawn with storage authority only, refuse downgrade, and land failures in crashed."
     },
     "DATA-5-RECOVERY": {
       "type": "feature",
-      "requires": ["DATA-1-ARCHIVE"],
       "verify": "npx vitest run packages/host-core/test/app-data-recovery.test.ts",
       "added": "2026-08-24",
       "notes": "docs/app-data-portability-plan.md Phase 5. Reuse the two labelled 24-word-group ritual without coupling archive recovery to the installation identity key."
@@ -737,7 +733,7 @@
       "verify": "npm run work:check",
       "added": "2026-08-07",
       "completed": "2026-08-14",
-      "evidence": ["STATUS-SOFTWARE.md"],
+      "evidence": ["TASKS.md"],
       "notes": "The 'Optional and non-blocking backlog' table in STATUS-SOFTWARE.md has no ID or Status column, so it is invisible to the register parser and to work:next. Either give the rows IDs with status deferred, or state in the doc that they are deliberately untracked."
     },
     "DOC-SUPPLY-CHAIN": {
@@ -751,49 +747,42 @@
     },
     "FAC-CAP-MINIMIZER": {
       "type": "feature",
-      "requires": [],
       "verify": "npx vitest run packages/cli/test/capability-minimizer.test.ts",
       "added": "2026-08-24",
       "notes": "docs/platform-facilities-plan.md §10. Compare declared capabilities with statically discoverable SDK calls, report likely excess authority, and state the dynamic-dispatch ceiling."
     },
     "FAC-CRASH-REPORTS": {
       "type": "feature",
-      "requires": ["TRACE-4-SEALED"],
       "verify": "npx vitest run packages/miniapp-runtime/test/crash-report.test.ts",
       "added": "2026-08-24",
       "notes": "docs/platform-facilities-plan.md §11. Reuse sealed-trace redaction, require user-visible opt-in, and send only to a publisher destination covered by the signed manifest."
     },
     "FAC-DEVNET": {
       "type": "feature",
-      "requires": [],
       "verify": "npx vitest run packages/cli/test/devnet.test.ts",
       "added": "2026-08-24",
       "notes": "docs/platform-facilities-plan.md §9. Turn repository-internal peers and adversarial link profiles into tp devnet up --peers N --link PROFILE."
     },
     "FAC-GOLDEN-SNAPSHOTS": {
       "type": "feature",
-      "requires": ["AX-3-TREE"],
       "verify": "npx vitest run packages/cli/test/snapshot.test.ts",
       "added": "2026-08-24",
       "notes": "docs/platform-facilities-plan.md §8. Expose widget-renderer-headless through the CLI and diff both visual widget-tree and accessibility-tree artifacts."
     },
     "FAC-LAUNCH-TRIGGERS": {
       "type": "feature",
-      "requires": [],
       "verify": "npx vitest run packages/host-core/test/launch-triggers.test.ts",
       "added": "2026-08-24",
       "notes": "docs/platform-facilities-plan.md §4. Deliver incoming-message, notification-tap, 256t/deep-link, and peer-invite triggers without turning them into unbounded background execution."
     },
     "FAC-PEER-PICKER": {
       "type": "feature",
-      "requires": [],
       "verify": "npx vitest run packages/host-core/test/peer-picker.test.ts",
       "added": "2026-08-24",
       "notes": "docs/platform-facilities-plan.md §6. Let an app receive only the user-selected opaque destination without contacts-read authority; govern the picker under SPEC-CHROME."
     },
     "FAC-SHARED-LIBS": {
       "type": "feature",
-      "requires": [],
       "verify": "npx vitest run packages/app-registry/test/shared-libraries.test.ts",
       "added": "2026-08-24",
       "notes": "docs/platform-facilities-plan.md §5. Add manifest dependency resolution through the existing CAS/256t path with explicit signature and transitive-trust rules."
@@ -824,93 +813,60 @@
     },
     "FN-DEVICE-CONFIRM": {
       "type": "quality",
-      "requires": ["res:android-phone-1", "res:iphone"],
       "verify": "runbook:docs/freenet-simulator-first-work-plan.md#8-minimal-physical-device-confirmation",
       "added": "2026-08-18",
       "notes": "freenet-simulator-first-work-plan.md §8. One representative Android phone and one iPhone; borrowed is fine and no dedicated fleet is needed. Checks: WASM executes inside the BareKit Worker, the watchdog kills the hostile worker under moderate load, 10-20 spawn/kill cycles without false positives, one foreground/background transition, remote-node disclosure/refusal/revocation, no credentials in device logs, and a short read-only connection to a user-controlled node. Run only if mobile Freenet support is intended to ship; it does not block desktop/headless release or the simulator-verified milestones."
     },
     "FN-E1-LIVE-EVIDENCE": {
       "type": "quality",
-      "requires": ["res:public-network-approval"],
       "verify": "npm run test:freenet-roundtrip",
       "added": "2026-08-18",
       "notes": "freenet-simulator-first-work-plan.md E1, and the unmet F1 exit criterion in freenet.md: publish from host A and force installation on host B, plus the live S2 series and retrieval after a client or node restart, on one approved non-sensitive test contract. Starts only after explicit approval for irreversible public metadata. Review ignored raw results before deliberately updating committed evidence, and never copy an incomplete run over a gate artifact."
     },
     "FN-E2-WRITE-INTEROP": {
       "type": "quality",
-      "requires": ["res:public-network-approval"],
       "verify": "node conformance/freenet-spike/prove-s7-write.mjs",
       "added": "2026-08-18",
       "notes": "freenet-simulator-first-work-plan.md E2. The read half passed: the TS adapter read the live Atlas CBOR index through a localhost node. The write half needs application authority as well as permission to publish — preferably an upstream-approved Atlas test record or curator key, another independently developed app with a user-writable contract, or an explicitly approved rejected update recorded honestly as request-and-rejection evidence. Even a rejected or idempotent update publishes public operation metadata. No simulator or isolated testnet substitutes for this."
     },
     "FN-F-DISTRIBUTION": {
       "type": "feature",
-      "requires": ["res:code-signing", "res:apple-developer-account"],
       "verify": "node conformance/freenet-spike/verify-embedded-node.mjs",
       "added": "2026-08-18",
       "notes": "freenet-simulator-first-work-plan.md F, and S5 in freenet.md. Interim decision 2026-07-29: ship posture 2 (user-supplied supervised binary), keeping posture 1 (external node) documented. Postures 3 and 4 need fresh upstream-artifact verification, platform package sizes, upgrade/rollback rules, clean-host execution tests, and — on macOS — Developer ID signing, hardened-runtime verification, notarization, stapling, and Gatekeeper verification, with an explicit Windows posture. Signing services cannot be replaced by simulator evidence, so F4 stays gated."
     },
     "G1": {
       "type": "release-gate",
-      "requires": [
-        "RQ-LINK",
-        "RQ-TRANSPORT",
-        "RQ-INTEGRATION",
-        "RQ-DIST",
-        "RQ-MIXED",
-        "RQ-MINIAPP",
-        "RQ-IOS",
-        "RQ-DESKTOP",
-        "RQ-RETICULUM"
-      ],
       "verify": "npm run validate:mac -- --stage 8 --plan-duration",
       "added": "2026-07-19"
     },
     "G2": {
       "type": "release-gate",
-      "requires": [
-        "H1",
-        "H2",
-        "H3",
-        "H6",
-        "H7",
-        "H9",
-        "H10",
-        "H11",
-        "H18",
-        "H20",
-        "H21"
-      ],
       "verify": "runbook:STATUS-HARDWARE.md#phase-exit-checklists",
       "added": "2026-07-19"
     },
     "G3": {
       "type": "release-gate",
-      "requires": [],
       "verify": "npm run test:sim-campaign",
       "added": "2026-07-19"
     },
     "G4": {
       "type": "release-gate",
-      "requires": ["H9", "H11"],
       "verify": "npm run test:hostile-apps",
       "added": "2026-07-19"
     },
     "G5": {
       "type": "release-gate",
-      "requires": ["H12"],
       "verify": "runbook:RELEASE-PLAN.md#s7--packaging-and-release-candidate",
       "added": "2026-07-19"
     },
     "G6": {
       "type": "release-gate",
-      "requires": ["G1", "G2", "G3", "G4", "G5"],
       "verify": "npm run test:doc-audit",
       "added": "2026-07-19"
     },
     "G7": {
       "type": "release-gate",
-      "requires": [],
       "verify": "npm run test:hostile-apps",
       "added": "2026-07-19"
     },
@@ -1033,144 +989,117 @@
     },
     "H1": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1"],
       "verify": "runbook:STATUS-HARDWARE.md#h1-single-android-phone",
       "added": "2026-07-06"
     },
     "H10": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1", "res:lan"],
       "verify": "runbook:STATUS-HARDWARE.md#h10-file-drop-phonedesktop-over-autointerface",
       "added": "2026-07-06"
     },
     "H11": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1"],
       "verify": "runbook:STATUS-HARDWARE.md#h11-watchdog-on-weak-hardware",
       "added": "2026-07-06"
     },
     "H12": {
       "type": "release-gate",
-      "requires": ["res:apple-developer-account"],
       "verify": "runbook:STATUS-HARDWARE.md#h12-paid-apple-developer-account",
       "added": "2026-07-06"
     },
     "H13": {
       "type": "quality",
-      "requires": ["res:iphone"],
       "verify": "runbook:STATUS-HARDWARE.md#h13-iphone-dev-build",
       "added": "2026-07-06"
     },
     "H14": {
       "type": "quality",
-      "requires": ["res:iphone", "res:android-phone-1"],
       "verify": "runbook:STATUS-HARDWARE.md#h14-iphone-android-ble",
       "added": "2026-07-06"
     },
     "H15": {
       "type": "quality",
-      "requires": ["res:iphone", "res:android-phone-1", "res:lan"],
       "verify": "runbook:STATUS-HARDWARE.md#h15-real-lan-discovery-iphone",
       "added": "2026-07-06"
     },
     "H16": {
       "type": "quality",
-      "requires": ["res:iphone", "res:rnode-pair", "H4"],
       "verify": "runbook:STATUS-HARDWARE.md#h16-iphone-rnode",
       "added": "2026-07-06"
     },
     "H17": {
       "type": "quality",
-      "requires": ["res:windows-machine"],
       "verify": "runbook:STATUS-HARDWARE.md#h17-windows-1011",
       "added": "2026-07-06"
     },
     "H18": {
       "type": "release-gate",
-      "requires": ["res:second-desktop", "res:android-phone-1", "res:lan"],
       "verify": "runbook:STATUS-HARDWARE.md#h18-real-wifi-lan-2-desktops-phone",
       "added": "2026-07-06"
     },
     "H19": {
       "type": "quality",
-      "requires": ["res:rnode-pair", "H4"],
       "verify": "runbook:STATUS-HARDWARE.md#h19-rnode-usb-gateway-desktop",
       "added": "2026-07-06"
     },
     "H2": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1", "res:android-phone-2", "res:lan"],
       "verify": "runbook:STATUS-HARDWARE.md#h2-two-android-phones-on-wifi",
       "added": "2026-07-06"
     },
     "H20": {
       "type": "release-gate",
-      "requires": ["res:linux-server"],
       "verify": "runbook:STATUS-HARDWARE.md#h20-always-on-server-2-weeks",
       "added": "2026-07-06"
     },
     "H21": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1", "res:lan"],
       "verify": "runbook:STATUS-HARDWARE.md#h21-handbook-device-gated-probes-phone-desktop",
       "added": "2026-07-06"
     },
     "H22": {
       "type": "quality",
-      "requires": ["res:rnode-pair", "res:android-phone-1"],
       "verify": "runbook:STATUS-HARDWARE.md#h22-handbook-rnode-probe-phone-rnode",
       "added": "2026-07-06"
     },
     "H23": {
       "type": "quality",
-      "requires": [
-        "res:android-phone-1",
-        "res:android-phone-2",
-        "res:ntfy-service"
-      ],
       "verify": "runbook:STATUS-HARDWARE.md#h23-relay-physical-media-and-live-ntfy-evidence",
       "added": "2026-07-06"
     },
     "H3": {
       "type": "release-gate",
-      "requires": ["res:android-phone-2"],
       "verify": "runbook:STATUS-HARDWARE.md#h3-aggressive-oem-battery-manager",
       "added": "2026-07-06"
     },
     "H4": {
       "type": "quality",
-      "requires": ["res:rnode-pair", "res:android-phone-1"],
       "verify": "runbook:STATUS-HARDWARE.md#h4-rnode-pair-lora",
       "added": "2026-07-06"
     },
     "H5": {
       "type": "quality",
-      "requires": ["res:iphone"],
       "verify": "runbook:STATUS-HARDWARE.md#h5-iphone-phase-2-only",
       "added": "2026-07-06",
       "notes": "Not required for Phase 2 exit: the simulator sufficed for M8. iPhone work begins at H13."
     },
     "H6": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1", "res:lan"],
       "verify": "runbook:STATUS-HARDWARE.md#h6-desktop-seeder-install-over-lan-autointerface",
       "added": "2026-07-06"
     },
     "H7": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1", "res:android-phone-2", "H2"],
       "verify": "runbook:STATUS-HARDWARE.md#h7-ble-only-package-install",
       "added": "2026-07-06"
     },
     "H8": {
       "type": "quality",
-      "requires": ["res:rnode-pair", "H4"],
       "verify": "runbook:STATUS-HARDWARE.md#h8-rnode-live-budget-rule",
       "added": "2026-07-06"
     },
     "H9": {
       "type": "release-gate",
-      "requires": ["res:android-phone-1", "res:android-phone-2", "H2"],
       "verify": "runbook:STATUS-HARDWARE.md#h9-chat-example-over-ble-only",
       "added": "2026-07-06"
     },
@@ -1291,7 +1220,6 @@
     },
     "ID-HOST-WIRING": {
       "type": "feature",
-      "requires": ["ID-LINKED-MODE", "ID-SIBLING-CHROME"],
       "verify": "npx vitest run packages/host-core/test/linked-host-wiring.test.ts packages/host-core/test/sibling-decisions-wiring.test.ts",
       "added": "2026-08-24",
       "notes": "docs/linked-devices-plan.md Remaining work. Desktop and mobile must expose the one-way enable control, show both hashes, serve under installation identities, and render/apply held sibling proposals without transferring grants."
@@ -1377,7 +1305,6 @@
     },
     "LPD-EXTERNAL-EVIDENCE": {
       "type": "quality",
-      "requires": ["H14", "H18", "H23"],
       "verify": "runbook:docs/local-peer-discovery-plan.md#remaining-evidence-campaigns",
       "added": "2026-08-24",
       "notes": "docs/local-peer-discovery-plan.md Remaining evidence campaigns. Retain sanitized Bluetooth, acoustic, QR/accessibility, cross-browser WebRTC, two-host Reticulum, and long-duration results in docs/local-peer-discovery-evidence.md."
@@ -1801,124 +1728,101 @@
     },
     "POL-7-FORMAL": {
       "type": "feature",
-      "requires": ["POL-2-AMEND"],
       "verify": "runbook:specs/spec-policy/spec.md#to-finish-this-spec",
       "added": "2026-08-23",
       "notes": "Follows the SPEC-CAP four-representation shape: executable table, formal twin, checked traces, generated vector. TLC checks seal permanence and tightening monotonicity."
     },
     "POL-8-RECOVERY": {
       "type": "feature",
-      "requires": ["POL-3-SEAL"],
       "verify": "runbook:docs/user-policy-plan.md#94-recovery",
       "added": "2026-08-23",
       "notes": "Harden an install to uselessness, delete, reinstall, confirm usable; then confirm the reinstall cost matches what the preview claimed. Restoring a pre-seal backup must not shed the seal. P-R14."
     },
     "QL-APPLET-CHAPTER-DERIVE": {
       "type": "quality",
-      "requires": [],
       "verify": "npm run test:handbook",
       "added": "2026-08-27",
       "notes": "conformance/handbook/applet-chapters.mjs is a hand-maintained id -> chapter map that both the Node and browser handbook runners throw on when an applet is missing. It drifted twice: apps-channel-isolation (added 2026-08-17) and storage-sync (added 2026-08-25) were both unmapped and were only added in abf9451c. The file's own docstring already records that the two copies it replaced 'had to stay in step by hand — and did not'. The mapping is fully derivable: each chapter's markdown embeds its applet with a {{applet:NAME}} marker, which is how both missing entries were resolved. Generating the map from those markers at build time removes the class of failure rather than the instances."
     },
     "QL-ARCH-BOILERPLATE-SHAPE": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/architecture/boilerplate-shape.test.mjs",
       "added": "2026-12-20",
       "notes": "Starting count is 475 in packages/protocol (State = Record<string, never> plus step…WithActions plus readers). Normal clone detection misses these because the identifiers differ."
     },
     "QL-ARCH-CLONE-NEW-CODE": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/architecture/clone-new-code.test.mjs && npm run jscpd:check",
       "added": "2026-12-20",
       "notes": "jscpd runs at default thresholds, so a new 8-line helper copy passes. Use a stricter config scoped to the diff so the existing baseline does not churn."
     },
     "QL-ARCH-CONSTANT-DUP": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/architecture/constant-single-definition.test.mjs",
       "added": "2026-12-20",
       "notes": "Use a TS-AST scan for exported numeric constants with the same meaning in more than one module, plus no-magic-numbers in protocol roots. Drain-only baseline; draining it is QL-ARCH-DRY-CONSTANTS."
     },
     "QL-ARCH-DETECTOR-SURVEY": {
       "type": "quality",
-      "requires": [],
       "verify": "test -f docs/architecture-detectors.md && npm run test:doc-audit",
       "added": "2026-12-20",
       "notes": "Findings to cover: 23 concatBytes copies and ~70 hex helpers; 475 empty-state protocol machines; 119 part-N/extracted-N size-gate splits; 362 jscpd clone pairs; spread-out wire constants; governance sprawl. Look at: jscpd with lower min-tokens/type-2 clones, PMD CPD, ast-grep/semgrep structural rules, cohesion metrics, code-maat change coupling (already in survey), dependency-cruiser re-export-shell detection, eslint no-magic-numbers. Each new rule found becomes its own QL-ARCH-* item."
     },
     "QL-ARCH-DRAIN-CLONES": {
       "type": "quality",
-      "requires": ["QL-ARCH-DRY-BYTES"],
       "verify": "npm run jscpd:check",
       "added": "2026-12-20",
       "notes": "Many protocol clone pairs are probably the duplicated byte helpers, so drain those first. To close, the protocol and harness-mobile entries in jscpd-ratchet.json must be gone."
     },
     "QL-ARCH-DRY-BYTES": {
       "type": "quality",
-      "requires": ["QL-ARCH-HELPER-SINGLE-DEF"],
       "verify": "npx vitest run conformance/architecture/helper-single-definition.test.mjs && npm run check:fast && npm run sansio",
       "added": "2026-12-20",
       "notes": "Home is effects or a new tiny package below protocol; it must stay Sans-IO and keep coupling-rules maxDependsOn intact. Done when the helper-single-definition baseline is empty."
     },
     "QL-ARCH-DRY-CONSTANTS": {
       "type": "quality",
-      "requires": ["QL-ARCH-CONSTANT-DUP"],
       "verify": "npx vitest run conformance/architecture/constant-single-definition.test.mjs && npm run check:fast && npm run generated:check",
       "added": "2026-12-20"
     },
     "QL-ARCH-GATE-COMBINATOR": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run packages/protocol/test/gate-combinator.test.ts && npm run check:fast && npm run sansio",
       "added": "2026-12-20",
       "notes": "Keep the property the current rule protects (decisions leave through actions, not ad-hoc reads) but state it once in a combinator. Readers and types should be derived, not written by hand."
     },
     "QL-ARCH-GATE-MIGRATE": {
       "type": "quality",
-      "requires": ["QL-ARCH-GATE-COMBINATOR", "QL-ARCH-BOILERPLATE-SHAPE"],
       "verify": "npx vitest run conformance/architecture/boilerplate-shape.test.mjs && npm run check:ci-base",
       "added": "2026-12-20",
       "notes": "Done when the boilerplate-shape baseline is empty. Do it one module per PR; run the authored sim replay and the protocol conformance tests on each."
     },
     "QL-ARCH-GOVERNANCE-CONSOLIDATE": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/architecture/gate-manifest.test.mjs && npm run check:ci-base",
       "added": "2026-12-20",
       "notes": "Today each gate's name, config, baseline, script and severity live in separate places. Put them in a single declarative entry per gate."
     },
     "QL-ARCH-HELPER-SINGLE-DEF": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/architecture/helper-single-definition.test.mjs && npm run ast-grep:check",
       "added": "2026-12-20",
       "notes": "ast-grep rule in ast-grep-rules/ with a drain-only baseline, so today's copies are baselined and new ones fail. Draining that baseline is QL-ARCH-DRY-BYTES."
     },
     "QL-ARCH-RECOMPOSE-SPLITS": {
       "type": "quality",
-      "requires": ["QL-ARCH-SPLIT-NAME-RULE", "QL-ARCH-GATE-MIGRATE"],
       "verify": "npx vitest run conformance/architecture/split-shape.test.mjs && npm run sizes && npm run check:fast",
       "added": "2026-12-20",
       "notes": "Comes after the gate migration because removing the boilerplate will shrink many of these files below the limit, so no split is needed."
     },
     "QL-ARCH-RELEASE-TREND": {
       "type": "quality",
-      "requires": [
-        "QL-ARCH-HELPER-SINGLE-DEF",
-        "QL-ARCH-SPLIT-NAME-RULE",
-        "QL-ARCH-BOILERPLATE-SHAPE",
-        "QL-ARCH-CLONE-NEW-CODE",
-        "QL-ARCH-CONSTANT-DUP"
-      ],
       "verify": "npx vitest run conformance/architecture/release-trend.test.mjs",
       "added": "2026-12-20",
       "notes": "Ratchets stop debt from growing, but nothing rewards consolidation. A trend checked at each release catches drift that each per-PR gate allows on its own."
     },
     "QL-ARCH-SPLIT-NAME-RULE": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/architecture/split-shape.test.mjs && npm run sizes",
       "added": "2026-12-20",
       "notes": "The size gate is satisfied today by mechanical splits (119 files). Baseline the existing ones (drain-only) and update docs/file-sizes.md to say what a real decomposition looks like."
@@ -1939,33 +1843,28 @@
     },
     "QL-CHECK-COST-REPORT": {
       "type": "quality",
-      "requires": ["QL-CHECK-RUN-HISTORY", "QL-CHECK-OUTCOMES"],
       "verify": "npx vitest run conformance/checks/cost-report.test.mjs",
       "added": "2026-08-28"
     },
     "QL-CHECK-COVERAGE-REUSE": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/checks/coverage-evidence.test.mjs",
       "added": "2026-08-28",
       "notes": "Either treat a coverage run as unit evidence or scope coverage to changed packages; largest single measured cost in the merge tier."
     },
     "QL-CHECK-OUTCOMES": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/checks/gate-outcomes.test.mjs",
       "added": "2026-08-28",
       "notes": "The PR tier is one named job per gate, so per-gate yield is recoverable from ci-metrics job conclusions rather than starting cold."
     },
     "QL-CHECK-PLACEMENT-AUDIT": {
       "type": "quality",
-      "requires": ["QL-CHECK-COST-REPORT", "QL-CHECK-TIERS"],
       "verify": "npx vitest run conformance/checks/placement-audit.test.mjs",
       "added": "2026-08-28"
     },
     "QL-CHECK-REVIEW-LOOP": {
       "type": "quality",
-      "requires": ["QL-CHECK-PLACEMENT-AUDIT"],
       "verify": "runbook:docs/check-efficiency-plan.md#monthly",
       "added": "2026-08-28"
     },
@@ -1983,19 +1882,16 @@
     },
     "QL-CHECK-SERIAL-LANES": {
       "type": "quality",
-      "requires": ["QL-CHECK-COST-REPORT"],
       "verify": "npx vitest run conformance/checks/lane-packing.test.mjs",
       "added": "2026-08-28"
     },
     "QL-CHECK-TIERS": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/checks/gate-tiers.test.mjs",
       "added": "2026-08-28"
     },
     "QL-CHECK-UNATTENDED": {
       "type": "quality",
-      "requires": [],
       "verify": "npx vitest run conformance/checks/unattended-runner.test.mjs",
       "added": "2026-08-28"
     },
@@ -2043,14 +1939,12 @@
     },
     "QL-EVIDENCE-GENERATED-FILES": {
       "type": "quality",
-      "requires": [],
       "verify": "npm run work:audit",
       "added": "2026-08-27",
       "notes": "work:audit compares each closed item's evidence file mtime against its close date. 10 of the 46 evidence-drift findings on 2026-08-27 pointed at files that churn for reasons unrelated to the behaviour they vouch for: package-lock.json and package.json (cited by BUG-REACT-DOM-MISMATCH and BUG-ELECTRON-BUILDER-VERSION), both worklet.bundle artifacts (BUG-WORKLET-BARE-PACK-HOST, GUIDA-WORKLET-COMPILER), capability-risk.gen.ts (APPR-RISK-CLASS) and work/metadata.json (WORK-UNATTENDED). A lockfile bump re-fires these forever, which dilutes the medium tier and trains readers to skim it. Two fixes worth considering: drop generated and incidental files from evidence lists in work/metadata.json, and teach the drift check to ignore a configurable set of generated paths. Note the check earns its keep otherwise — on the same run it correctly flagged app-channel.ts, apps.ts, freenet.ts and chrome-lexicon.ts, all four of which had real CI failures behind them."
     },
     "QL-GATE-PUBLISH-GAP": {
       "type": "quality",
-      "requires": [],
       "verify": "npm run checks:status:import",
       "added": "2026-08-27",
       "notes": "checks:status:import folds CI-measured gate provenance into checks.json, but the published summary at results/raw/summary.json carries only 68 of the 71 registered gates. advisories, rust-coverage and web-cross-browser are absent, so they keep whatever commit they were last measured at locally and work:audit reports them as unverified-record forever, no matter how many times CI goes green. Confirmed at 6ebd4981: the CI run measured 'Gate — Advisory allowlist policy' and 'Gate — Rust coverage ratchet' green, yet after a successful import those two plus web-cross-browser still record abe1b18f. Either widen what the Pages build publishes to cover every registered gate, or teach the audit that these three are measured elsewhere."
@@ -2097,9 +1991,14 @@
     },
     "QL-TASKLINES-CONVERT": {
       "type": "quality",
-      "requires": [],
       "verify": "npx tasklines check --strict TASKS.md && npm run test:doc-audit && npm run check:ci-base",
       "added": "2026-12-20",
+      "completed": "2026-12-20",
+      "evidence": [
+        "TASKS.md",
+        "scripts/doc-audit/tasklines.mjs",
+        "docs/work-tracking.md"
+      ],
       "notes": "Pin github:curtcox/todo at a release tag (v0.1.0 as of 2026-12-20) as a devDependency. The guide's 'stop and ask' case applies: there are several registers (STATUS-SOFTWARE, -SOFTWARE-OPTIONAL, -HARDWARE, RELEASE-PLAN, and the STATUS-COMPLETE* ledgers, about 500 rows) plus work/metadata.json, resources.json and the append-only history.jsonl. Agree a mapping with @curt before writing TASKS.md. Features Tasklines may not cover, each needing a decision to keep, port or drop: work:done running a verify command before close; work:check failing on done rows with no journal entry; GATE-* items derived from checks.json; ratchet-to-task import; res: resource tokens (perhaps Tasklines resources/needs:); the work:next class ordering; the audit clock; and doc-audit's register: links. Rewrite AGENTS.md 'Tracked work', docs/work-tracking.md and the scripts/work/* wiring, and add the SessionStart/PostToolUse hooks and a CI check --strict step. Do it in one commit so there are never two sources of truth."
     },
     "QL-TYPED-TYPESCRIPT-ESLINT-NO-FLOATING-PROMISES": {
@@ -2219,62 +2118,53 @@
     },
     "RQ-DESKTOP": {
       "type": "release-gate",
-      "requires": [],
       "verify": "SOAK_DURATION_MS=300000 DESKTOP_SOAK_CYCLES=864 npm run test:desktop-soak",
       "added": "2026-07-31",
       "unattended": true
     },
     "RQ-DIST": {
       "type": "release-gate",
-      "requires": [],
       "verify": "SOAK_DURATION_MS=86400000 npm run test:dist-soak",
       "added": "2026-07-31",
       "unattended": true
     },
     "RQ-INTEGRATION": {
       "type": "release-gate",
-      "requires": [],
       "verify": "SOAK_DURATION_MS=86400000 npm run test:integration-soak",
       "added": "2026-07-31",
       "unattended": true
     },
     "RQ-IOS": {
       "type": "release-gate",
-      "requires": [],
       "verify": "SOAK_DURATION_MS=86400000 IOS_LIFECYCLE_CYCLES=100 npm run test:ios-soak:required",
       "added": "2026-07-31",
       "unattended": true
     },
     "RQ-LINK": {
       "type": "release-gate",
-      "requires": [],
       "verify": "LINK_SOAK_DURATION_MS=3600000 npm run test:link-soak",
       "added": "2026-07-31",
       "unattended": true
     },
     "RQ-MINIAPP": {
       "type": "release-gate",
-      "requires": [],
       "verify": "SOAK_DURATION_MS=86400000 npm run test:miniapp-soak",
       "added": "2026-07-31",
       "unattended": true
     },
     "RQ-MIXED": {
       "type": "release-gate",
-      "requires": [],
       "verify": "SOAK_DURATION_MS=86400000 npm run test:mixed-network-soak",
       "added": "2026-07-31",
       "unattended": true
     },
     "RQ-RETICULUM": {
       "type": "release-gate",
-      "requires": ["RQ-TRANSPORT"],
       "verify": "npm run release:status",
       "added": "2026-07-31"
     },
     "RQ-TRANSPORT": {
       "type": "release-gate",
-      "requires": [],
       "verify": "TRANSPORT_SOAK_DURATION_MS=259200000 npm run test:transport-node-soak",
       "added": "2026-07-31",
       "unattended": true
@@ -2297,42 +2187,36 @@
     },
     "SA-BLAME-IGNORE": {
       "type": "quality",
-      "requires": ["SA-CI-AGGREGATE"],
       "verify": "grep -E '^[0-9a-f]{40}' .git-blame-ignore-revs",
       "added": "2026-08-18",
       "notes": "static-analysis-plan.md step 5. The file already carries the placeholder comment; it needs the SHA of the repository-wide Prettier commit once that commit lands on main."
     },
     "SA-BRANCH-PROTECTION": {
       "type": "quality",
-      "requires": ["SA-CI-AGGREGATE", "res:repo-admin"],
       "verify": "gh api repos/{owner}/{repo}/branches/main/protection --jq '.required_status_checks.contexts'",
       "added": "2026-08-18",
       "notes": "static-analysis-plan.md step 2. There are currently no classic branch-protection rules to replace. Requires repository administration and intentionally has no script that mutates settings from an ordinary local validation run."
     },
     "SA-CARGO-DEPENDABOT": {
       "type": "quality",
-      "requires": ["SA-CI-AGGREGATE", "res:repo-admin"],
       "verify": "gh pr list --search 'cargo in:title author:app/dependabot' --state all",
       "added": "2026-08-18",
       "notes": "static-analysis-plan.md step 4. Grouped npm and Actions pull requests have already opened, and CodeQL has accepted its JavaScript/TypeScript, Python, and Actions databases; Cargo is the one grouping never observed."
     },
     "SA-CI-AGGREGATE": {
       "type": "quality",
-      "requires": ["res:repo-admin"],
       "verify": "npm run checks:status:import",
       "added": "2026-08-18",
       "notes": "static-analysis-plan.md step 1. Push this checkout and obtain a successful aggregate run, then confirm its sticky PR dashboard and static-analysis-summary.json contain all 23 PR gates, including an explicit missing-result failure if a gate stops before its runner writes an artifact. Prerequisite for the other four steps."
     },
     "SA-NIGHTLY-ADVISORY": {
       "type": "quality",
-      "requires": ["SA-CI-AGGREGATE", "res:repo-admin"],
       "verify": "npm run audit:nightly",
       "added": "2026-08-18",
       "notes": "static-analysis-plan.md step 3. The narrow, expiring transitive vite exception is already recorded in audit-allowlist.json; what is missing is a nightly run that passes with it."
     },
     "SIM-D-CALIBRATE-MODELS": {
       "type": "quality",
-      "requires": ["H4"],
       "verify": "npm run test:sim-campaign",
       "added": "2026-08-18",
       "notes": "simulation-plan.md S-D. The spam, harassment, and reputation models are deliberately synthetic. Before any of their numerical outputs becomes a product threshold, calibrate transport costs and behaviour against real deployments or guarded hardware tests and document the calibration data and tolerances. Depends on S-A, which is H4-D in STATUS-HARDWARE.md (BLE/LoRa physical-layer traces); no separate row is filed for S-A."
@@ -2444,7 +2328,6 @@
     },
     "SYNC-6-COOKBOOK": {
       "type": "feature",
-      "requires": ["SYNC-5-HOSTILE"],
       "verify": "npm run test:cookbook",
       "added": "2026-08-24",
       "notes": "docs/replicated-state-plan.md Phase 6. Rebuild roll-call and neighborhood-board on the platform facility and remove the guidance that merge is each author's problem."
@@ -2506,21 +2389,18 @@
     },
     "TRACE-5-SHRINK": {
       "type": "feature",
-      "requires": ["TRACE-3-REPLAY", "TRACE-4-SEALED"],
       "verify": "npx vitest run packages/cli/test/trace-shrink.test.ts",
       "added": "2026-08-24",
       "notes": "docs/miniapp-record-replay-plan.md Phase 5. Minimise a real failing trace and turn it into a checked-in deterministic regression."
     },
     "TRACE-6-CHROME": {
       "type": "feature",
-      "requires": ["TRACE-4-SEALED"],
       "verify": "npx vitest run packages/host-core/test/trace-chrome.test.ts",
       "added": "2026-08-24",
       "notes": "docs/miniapp-record-replay-plan.md Phase 6. Add a host-owned Record session control and indicator under SPEC-CHROME; an app cannot induce, observe, or impersonate recording."
     },
     "TYPED-LINT-BUILT-WORKER": {
       "type": "quality",
-      "requires": [],
       "verify": "npm run lint:typed",
       "added": "2026-08-27",
       "notes": "apps/harness-mobile/public/web-core.worker.js is a 4 MB build output, gitignored via apps/harness-mobile/public/.gitignore. eslint.typed.config.js scopes its typed block to packages/**/*.{ts,tsx} and apps/**/*.{ts,tsx}, so this .js bundle falls through to a later block that does not register the @typescript-eslint plugin; its vendored eslint-disable comments then report as 'Definition for rule ... was not found', adding 8 phantom findings to the ratchet. It only appears once something has built the worker, so a full local gate run turns typed-lint red while a clean CI job stays green -- the local result stops describing the committed tree. Worked around on 2026-08-26 by adding the path to the ignores list in eslint.typed.config.js; the broader fix is to ignore built output under apps/*/public/ generally, or scope the .js lint block the way the .ts one already is."

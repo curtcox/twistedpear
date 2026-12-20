@@ -16,8 +16,8 @@ capability broker on desktop, mobile, web, and headless hosts.
 - Canonical documentation index: `docs/README.md`
 - Domain terms: `docs/glossary.md` (developer) and `guide/glossary.md` (user-facing)
 - What to work on next: `npm run work:next` (see `docs/work-tracking.md`)
-- Current work: `STATUS-SOFTWARE.md`
-- Hardware/account-gated work: `STATUS-HARDWARE.md`
+- Current work: `TASKS.md` (Tasklines; check it with `npx tasklines check --strict`)
+- Hardware/account-gated work: the **Hardware** tasks in `TASKS.md`; procedures in `STATUS-HARDWARE.md`
 - Known limitations: `LIMITATIONS.md`
 - Historical material: `archive/` — do not edit except to fix links
 
@@ -48,9 +48,13 @@ outside `archive/`, a non-historical document inside it, a one-sided `counterpar
 
 ## Tracked work
 
-Register rows in `STATUS-*.md` and `RELEASE-PLAN.md` carry an ID and a status. What
-kind of work each ID is, what it waits on, and how it is verified live in
-`work/metadata.json` and `work/resources.json`.
+Open work is `TASKS.md`, a [Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md)
+list. Each tracked task has a `^ID`, a box for its state, and its dependencies as
+`after:` (other tasks) and `needs:` (a `#resource` task, such as a device or an
+account). What kind of work each ID is and how it is verified live in
+`work/metadata.json`. Work finished before the list began is in the `STATUS-COMPLETE*.md`
+ledgers. `npx tasklines next`, `show` and `link` read the list directly; the
+`work:*` commands below are the only way to add and close tasks.
 
 ```sh
 npm run work:next     # best unblocked item, and the reason it won
@@ -162,9 +166,10 @@ focused tests.
   when `npm run sizes` fails on your change, decompose the file rather than extend the
   baseline. See `docs/file-sizes.md`.
 - Do not edit `archive/` except for broken links.
-- Do not change completed/software/hardware status registers merely to make a test pass.
-  Do not hand-edit a `Status` cell at all — use `npm run work:done`, which requires
-  evidence and runs the verification command. A hand-flipped row fails `work:check`.
+- Do not change `TASKS.md` or the completed ledgers merely to make a test pass.
+  Do not tick a box or edit a `Status` cell by hand — use `npm run work:done`, which
+  requires evidence and runs the verification command. A hand-ticked task fails
+  `work:check`. `TASKS.md` is formatted by Tasklines, not Prettier.
 - Do not weaken capability, signature, sandbox, budget, or store-posture checks.
 - Do not silence a dependency advisory. `npm run audit:advisories` reconciles
   `npm audit` and Dependabot against `audit-allowlist.json`; fix what
@@ -209,7 +214,7 @@ Ignored local outputs include `dist/`, `.tmp/`, `site/src/`, `site/public/`,
   tracked in `STATUS-HARDWARE.md`.
 
 Release commands are not normal validation. `release:start-soaks` launches long-lived
-processes; `release:record` edits evidence and status registers; `release:h20` manages
+processes; `release:record` edits evidence, the completed ledger and `TASKS.md`; `release:h20` manages
 an unattended node run. Inspect their dry-run/usage and run them only for an explicit
 release task.
 

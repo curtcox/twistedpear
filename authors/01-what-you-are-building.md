@@ -110,7 +110,7 @@ Two consequences worth internalising now:
 > **⏳ Not yet available — a React binding.** A custom reconciler emitting the same widget
 > protocol is designed but not built, and it is explicitly non-blocking for v1. The
 > declarative renderer is the supported UI. See
-> [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) — optional and non-blocking backlog.
+> [TASKS.md](../TASKS.md) — optional and non-blocking backlog.
 
 ## Capabilities are declared, then granted
 

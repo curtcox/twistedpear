@@ -190,12 +190,13 @@ describe("mac-validation triage package", () => {
 
   it("matches status rows and renders bounded evidence", () => {
     const dir = tempDir();
-    const status = join(dir, "STATUS-SOFTWARE.md");
+    const status = join(dir, "TASKS.md");
     writeFileSync(
       status,
       [
-        "| Web interop browser | Stage 4 | needs local proof | run test:web-interop-browser | conformance/web-interop-browser/run.mjs |",
-        "| Unrelated | Stage X | no | no | no |",
+        "- [ ] Web interop browser ^WEB-INTEROP",
+        "  Needs local proof: run test:web-interop-browser (conformance/web-interop-browser/run.mjs).",
+        "- [ ] Unrelated ^OTHER",
         "",
       ].join("\n"),
     );
@@ -223,7 +224,10 @@ describe("mac-validation triage package", () => {
       maxLogBytes: 40,
     });
 
-    expect(rows).toHaveLength(1);
+    expect(rows).toEqual([
+      "- [ ] Web interop browser ^WEB-INTEROP",
+      "  Needs local proof: run test:web-interop-browser (conformance/web-interop-browser/run.mjs).",
+    ]);
     expect(markdown).toContain("Failed or incomplete logs: 1");
     expect(markdown).toContain("test:web-interop-browser");
     expect(markdown).toContain("[tail truncated to 40 bytes]");

@@ -5,9 +5,12 @@ import {
 } from "../../scripts/work/validate.mjs";
 import {
   auditCoverage,
+  auditDependencySource,
   auditPrerequisites,
   auditVerifyCommands,
+  auditWorkList,
 } from "../../scripts/work/check.mjs";
+import { loadResources } from "../../scripts/work/lib.mjs";
 import { WorkFixture, meta } from "./work-fixture.mjs";
 
 describe("metadata schema", () => {
@@ -67,13 +70,22 @@ describe("metadata schema", () => {
     );
   });
 
-  it("rejects a prerequisite that is neither an id nor a res: token", () => {
+  // Metadata `requires` survives only for the finished-work ledgers; a work-list
+  // task writes its dependencies in TASKS.md (see "work list" below).
+  const asLedgerRow = () => {
+    repo.registers({});
+    repo.registers({ A: { status: "done" } }, "STATUS-COMPLETE.md");
+  };
+
+  it("rejects a ledger prerequisite that is neither an id nor a res: token", () => {
+    asLedgerRow();
     expect(problemsFor(meta({ requires: ["lower-case"] }))).toContain(
       "is neither an item id nor a res:token",
     );
   });
 
-  it("rejects an item that requires itself", () => {
+  it("rejects a ledger item that requires itself", () => {
+    asLedgerRow();
     expect(problemsFor(meta({ requires: ["A"] }))).toContain(
       "item requires itself",
     );
@@ -103,11 +115,15 @@ describe("resources schema", () => {
   });
   afterEach(() => repo.cleanup());
 
-  it("requires a boolean availability", () => {
-    repo.resources({ kit: { note: "no flag" } });
-    expect(validateResourcesShape(repo.root).join("\n")).toContain(
-      "available must be a boolean",
-    );
+  it("reads availability from the resource task's box", () => {
+    repo.resources({
+      kit: { available: true, note: "have it" },
+      rig: { available: false, note: "want it" },
+    });
+    const { resources } = loadResources(repo.root);
+    expect(resources.kit.available).toBe(true);
+    expect(resources.rig.available).toBe(false);
+    expect(validateResourcesShape(repo.root)).toEqual([]);
   });
 
   it("rejects a malformed token", () => {
@@ -144,8 +160,28 @@ describe("registry consistency", () => {
   it("reports a prerequisite that does not exist", () => {
     repo.registers({ A: { status: "open" } });
     repo.metadata({ A: meta({ requires: ["MISSING"] }) });
-    expect(auditPrerequisites(repo.root).join("\n")).toContain(
-      "unknown item MISSING",
+    expect(auditWorkList(repo.root).join("\n")).toContain(
+      "No task is named “MISSING”",
+    );
+  });
+
+  it("reports a task that waits on itself", () => {
+    repo.registers({ A: { status: "open" } });
+    repo.metadata({ A: meta({ requires: ["A"] }) });
+    expect(auditWorkList(repo.root).join("\n")).toContain(
+      "These tasks wait for each other",
+    );
+  });
+
+  it("refuses a task's dependencies copied into metadata", () => {
+    repo.registers({ A: { status: "open" }, B: { status: "open" } });
+    repo.metadata({ A: meta(), B: meta() });
+    repo.write(
+      "work/metadata.json",
+      `${JSON.stringify({ version: 1, items: { A: meta({ requires: ["B"] }), B: meta() } }, null, 2)}\n`,
+    );
+    expect(auditDependencySource(repo.root).join("\n")).toContain(
+      "requires belongs in TASKS.md",
     );
   });
 

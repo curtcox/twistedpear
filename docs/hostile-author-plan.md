@@ -265,7 +265,7 @@ rung below is green and its findings are regression-locked.
 
 The five phases are tracked as `HA-P0-BASELINE`, `HA-P1-TRANSCRIPT`,
 `HA-P2-RENDER-ORACLE`, `HA-P3-FINDINGS`, and `HA-P4-SCOPED-EGRESS` in the **Backlog**
-table of [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md), chained in the order below, with
+table of [TASKS.md](../TASKS.md), chained in the order below, with
 `HA-P4-SCOPED-EGRESS` additionally waiting on `CAP-EGRESS-WIRING`.
 
 | Phase  | Work                                                                                                                                                                                                                              | Exit criterion                                                                                                                          |

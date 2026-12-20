@@ -56,7 +56,7 @@ your app's design needs the confirmation to go away, your app's design is wrong.
 > revocation path. Use `tp identity export` or `tp identity recovery show` before publishing;
 > backup and recovery preserve the key but do not rotate or revoke it. See
 > [docs/package-format.md](../docs/package-format.md) §1 and
-> [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md).
+> [TASKS.md](../TASKS.md).
 
 ![The chapter's three apps](/cookbook/images/08-chapter-opener.png)
 

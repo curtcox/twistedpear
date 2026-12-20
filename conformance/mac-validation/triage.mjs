@@ -26,7 +26,7 @@ export function parseArgs(argv) {
     maxLogBytes: 12000,
     logDir: undefined,
     out: undefined,
-    statusPath: join(repoRoot, "STATUS-SOFTWARE.md"),
+    statusPath: join(repoRoot, "TASKS.md"),
     help: false,
   };
 
@@ -74,7 +74,7 @@ Options:
   --out PATH           Output Markdown path. Defaults to <log-dir>/triage-package.md.
   --all                Include passing logs too. By default only failed logs are included.
   --max-log-bytes N    Tail bytes to include per log. Default: 12000.
-  --status PATH        STATUS-SOFTWARE.md path. Default: repo root STATUS-SOFTWARE.md.
+  --status PATH        work list to search for related tasks. Default: repo root TASKS.md.
 `);
 }
 
@@ -197,7 +197,7 @@ export function renderPackage({
     "",
     "## Prompt",
     "",
-    "You are triaging TwistedPear mac-validation failures. Use only the attached logs and repository context. For each failed suite, classify the failure as product bug, flaky test, environment, or toolchain; identify likely files; propose the next verification command; draft any STATUS-SOFTWARE.md update. Do not mark a plan-duration soak complete unless the requested duration ran.",
+    "You are triaging TwistedPear mac-validation failures. Use only the attached logs and repository context. For each failed suite, classify the failure as product bug, flaky test, environment, or toolchain; identify likely files; propose the next verification command; draft any TASKS.md update (npm run work:add for new work, npm run work:done to close). Do not mark a plan-duration soak complete unless the requested duration ran.",
     "",
     "## Run Summary",
     "",
@@ -220,7 +220,7 @@ export function renderPackage({
   }
 
   if (statusRows.length > 0) {
-    lines.push("", "## STATUS-SOFTWARE.md Candidate Rows", "");
+    lines.push("", "## TASKS.md Candidate Tasks", "");
     for (const row of statusRows) lines.push(row);
   }
 

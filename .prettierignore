@@ -4,6 +4,9 @@ site/
 site-results/
 imported-static-analysis/
 archive/
+# Tasklines owns this layout (notes indent two spaces); `tasklines check --strict` checks it
+TASKS.md
+TASKS-done.md
 **/bundle.js
 **/*.bundle.js
 **/*.bundle.mjs

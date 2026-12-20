@@ -4,8 +4,10 @@ import { join } from "node:path";
 import { repoRoot } from "../doc-audit/repo-root.mjs";
 import {
   isEphemeralEvidencePath,
+  registerFiles,
   resolveEvidencePath,
 } from "../doc-audit/paths.mjs";
+import { isTasklinesFile, taskProblems } from "../doc-audit/tasklines.mjs";
 import {
   METADATA_FILE,
   canonicalMetadata,
@@ -43,7 +45,7 @@ export function auditCoverage(root = repoRoot()) {
   }
   for (const id of orphans) {
     problems.push(
-      `${METADATA_FILE} ${id}: no matching register row in any STATUS file`,
+      `${METADATA_FILE} ${id}: no matching register row in TASKS.md or the STATUS-COMPLETE ledgers`,
     );
   }
   return problems;
@@ -80,6 +82,36 @@ export function auditPrerequisites(root = repoRoot()) {
     problems.push(`prerequisite cycle: ${cycle}`);
   }
   return problems;
+}
+
+/**
+ * The work list must read cleanly as Tasklines: what `tasklines check --strict`
+ * reports, as errors and warnings, is a problem here too.
+ * @param {string} root
+ * @returns {string[]}
+ */
+export function auditWorkList(root = repoRoot()) {
+  return registerFiles(root)
+    .filter(isTasklinesFile)
+    .flatMap((rel) => taskProblems(readFileSync(join(root, rel), "utf8"), rel));
+}
+
+/**
+ * A work-list task's dependencies are its `after:` and `needs:` fields. A
+ * `requires` copy in metadata would be a second source that can drift.
+ * @param {string} root
+ * @returns {string[]}
+ */
+export function auditDependencySource(root = repoRoot()) {
+  const { items } = loadWork(root);
+  const metadata = loadMetadata(root);
+  return items
+    .filter((item) => isTasklinesFile(item.file))
+    .filter((item) => metadata.items[item.id]?.requires !== undefined)
+    .map(
+      (item) =>
+        `${METADATA_FILE} ${item.id}: requires belongs in ${item.file} as after:/needs:, not here`,
+    );
 }
 
 /**
@@ -147,6 +179,8 @@ export function runAllChecks(root = repoRoot()) {
     { label: "metadata shape", problems: validateMetadataShape(root) },
     { label: "resources shape", problems: validateResourcesShape(root) },
     { label: "canonical form", problems: validateCanonicalForm(root) },
+    { label: "work list", problems: auditWorkList(root) },
+    { label: "dependency source", problems: auditDependencySource(root) },
     { label: "register coverage", problems: auditCoverage(root) },
     { label: "prerequisites", problems: auditPrerequisites(root) },
     { label: "verify commands", problems: auditVerifyCommands(root) },

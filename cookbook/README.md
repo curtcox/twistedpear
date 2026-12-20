@@ -99,7 +99,7 @@ point where a recipe depends on it.
 > differently from the surrounding text in a way that changes the design.
 
 Every marked item is collected in [Appendix: feature status](appendix-feature-status.md).
-The authoritative registers are [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md),
+The authoritative registers are [TASKS.md](../TASKS.md),
 [STATUS-HARDWARE.md](../STATUS-HARDWARE.md), and [LIMITATIONS.md](../LIMITATIONS.md); where
 they disagree with this cookbook, they win.
 

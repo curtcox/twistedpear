@@ -238,7 +238,7 @@ carries the quality columns and the review acts on them:
 
 ## Sequenced work
 
-Registered in [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md); `npm run work:next` orders
+Registered in [TASKS.md](../TASKS.md); `npm run work:next` orders
 them. Measurement lands before any policy change, because the policy is worthless applied
 to guesses.
 

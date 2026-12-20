@@ -12,7 +12,7 @@ be fully closed on CI runners, docker, or simulators alone.
 
 Complete software-tier work: [STATUS-COMPLETE.md](STATUS-COMPLETE.md).  
 Software-only backlog, including plan-duration simulator and server soaks:
-[STATUS-SOFTWARE.md](STATUS-SOFTWARE.md).
+[TASKS.md](TASKS.md).
 
 Last audited: 2026-07-06.
 
@@ -20,7 +20,7 @@ Last audited: 2026-07-06.
 
 ## Hardware acquisition order
 
-| Priority | Item                                                  | Approx. cost | Register rows                        |
+| Priority | Item                                                  | Approx. cost | Tasks                                |
 | -------- | ----------------------------------------------------- | ------------ | ------------------------------------ |
 | 1        | 1 used Android phone (API 31+, USB host)              | low          | H1, H6 (partial), H10 (partial), H11 |
 | 2        | 2nd Android phone (different OEM if possible)         | low          | H2, H3, H7, H9, H14                  |
@@ -38,31 +38,9 @@ Last audited: 2026-07-06.
 
 ## Register overview
 
-| ID  | Status   | Needs                                 | Phases     | Deferred criterion                                                                     |
-| --- | -------- | ------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
-| H1  | open     | 1 Android phone                       | 2          | M0 device slice, M1 device benchmarks, M2 backgrounding (basic)                        |
-| H2  | open     | 2 Android phones                      | 2, 3, 4    | M3 real WiFi AutoInterface; M5 S3 BLE throughput + BLE-only LXMF 1 h                   |
-| H3  | open     | Aggressive-OEM Android                | 2          | M2 foreground service 8 h under battery manager                                        |
-| H4  | open     | RNode pair                            | 2, 3, 5, 6 | M6 USB/BLE RNode; LoRa E2E                                                             |
-| H5  | deferred | iPhone (optional Phase 2)             | 2          | None required — simulator sufficed for M8                                              |
-| H6  | open     | Android + desktop on LAN              | 3          | M7 install from desktop seeder over AutoInterface                                      |
-| H7  | open     | 2 Android phones                      | 3          | M7 BLE-only budget package install                                                     |
-| H8  | open     | RNode pair                            | 3          | M4 live budget rule (block bulk / allow tiny over LoRa)                                |
-| H9  | open     | 2 Android phones                      | 4          | Chat example LXMF over BLE-only, sandboxed                                             |
-| H10 | open     | Android + desktop on LAN              | 4          | File-drop phone↔desktop over AutoInterface                                             |
-| H11 | open     | Mid/low-tier Android                  | 4          | M2 watchdog tuning on weak hardware                                                    |
-| H12 | open     | Paid Apple Developer account          | 5          | Multicast entitlement filed; device signing                                            |
-| H13 | open     | 1 iPhone                              | 5          | M0–M2 device slices, permission prompts, background measurements                       |
-| H14 | open     | iPhone + Android                      | 5          | M4 BLE 1 h incl. iOS background; visibility matrix                                     |
-| H15 | open     | iPhone + desktop + Android on WiFi    | 5          | M3 Bonjour/multicast on real LAN                                                       |
-| H16 | open     | iPhone + RNode                        | 5          | M4 RNode BLE + LoRa E2E from iOS                                                       |
-| H17 | open     | Windows 10/11                         | 6          | host-desktop install + full loop                                                       |
-| H18 | open     | 2 desktops + phone (+ iPhone) on WiFi | 6          | Real LAN discovery, desktop seed install, transport routing                            |
-| H19 | open     | RNode pair + desktop USB              | 6          | Desktop USB serial gateway, LoRa E2E                                                   |
-| H20 | open     | Always-on Linux server                | 6          | 2-week unattended `tp node` run                                                        |
-| H21 | open     | 1 Android phone + desktop             | D          | Handbook device-gated probes (BLE / AutoInterface) + cross-device report diff          |
-| H22 | open     | RNode pair + phone                    | D          | Handbook RNode serial applet pass on hardware                                          |
-| H23 | open     | 2 phones + real ntfy service          | Relay      | Optical/acoustic/ntfy loopback, mixed-media relay, permission and attribution evidence |
+The open campaigns, H1 to H23, are tasks in the **Hardware** section of
+[TASKS.md](TASKS.md#hardware), with what each needs and clears. This file keeps the
+procedures. Close a campaign with `npm run work:done`, which runs its verification first.
 
 ---
 
@@ -449,28 +427,28 @@ Software proves desktop Bare (`npm run test:bare-hyperdrive`). On phone/emulator
 
 - [ ] H6-A–C, H7-B, H8-A/B
 - [ ] Emulator lab E1–E3 (or device equivalent); E4–E5 recommended
-- [ ] Plan-duration distribution soaks in [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md), or defer with rationale
+- [ ] Plan-duration distribution soaks in [TASKS.md](TASKS.md), or defer with rationale
 - [ ] LIMITATIONS §6 live measurements
 
 ### Phase 4
 
 - [ ] H9, H10, H11
 - [ ] Emulator E1–E4; E5 Bare Worker on Android
-- [ ] Plan-duration mini-app soak in [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md)
+- [ ] Plan-duration mini-app soak in [TASKS.md](TASKS.md)
 - [ ] Device-verified release tags
 
 ### Phase 5
 
 - [ ] H12 filed; H13–H15; H16 if RNode available
 - [ ] BLE visibility matrix updated
-- [ ] Plan-duration iOS simulator soak in [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md), or equivalent device evidence
+- [ ] Plan-duration iOS simulator soak in [TASKS.md](TASKS.md), or equivalent device evidence
 - [ ] `harness-mobile` 0.2.0 device-verified notes
 
 ### Phase 6
 
 - [ ] H17–H20
 - [ ] macOS notarization if H12 exists
-- [ ] Plan-duration desktop soak in [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md)
+- [ ] Plan-duration desktop soak in [TASKS.md](TASKS.md)
 - [ ] `host-desktop` device-verified release
 
 ---

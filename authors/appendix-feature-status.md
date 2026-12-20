@@ -7,7 +7,7 @@ register: none
 -->
 
 Every feature this guide marks as incomplete, in one place. This appendix is a reading aid;
-the authoritative registers are [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md),
+the authoritative registers are [TASKS.md](../TASKS.md),
 [STATUS-HARDWARE.md](../STATUS-HARDWARE.md), and [LIMITATIONS.md](../LIMITATIONS.md). Where
 those disagree with this page, they win.
 
@@ -27,15 +27,15 @@ what affects authoring.
 
 You cannot use these today.
 
-| Feature                                         | Where it appears                                                   | Blocker                                                                                                    | Tracked as                                                     |
-| ----------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| A published `tp` package or signed binary       | [3](03-hello-world-with-the-cli.md)                                | Nothing is published or notarized; every install is built from source.                                     | H17, [release plan](../RELEASE-PLAN.md)                        |
-| Key rotation, revocation, multi-maintainer apps | [3](03-hello-world-with-the-cli.md), [10](10-updates-and-trust.md) | Out of scope for v1. Lose the key and the app can never be updated.                                        | [docs/package-format.md](../docs/package-format.md) §1         |
-| React binding for the UI                        | [1](01-what-you-are-building.md)                                   | A custom reconciler is designed but unbuilt, and explicitly non-blocking for v1.                           | [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) — optional backlog |
-| Hyperbee replication between devices            | [6](06-storage-and-files.md)                                       | v1 Hyperbee is local-only; cross-device sync topics are future work.                                       | [docs/miniapp-sdk.md](../docs/miniapp-sdk.md)                  |
-| Mini-app IPC and shared storage                 | [1](01-what-you-are-building.md), [5](05-capabilities.md)          | Deliberately deferred, not missing. Do not design a suite of cooperating apps.                             | [LIMITATIONS.md §7](../LIMITATIONS.md)                         |
-| Group messaging, attachments, history sync      | [7](07-identity-messaging-and-peers.md)                            | Not in v1 scope.                                                                                           | [LIMITATIONS.md §7](../LIMITATIONS.md)                         |
-| Physical-device performance and battery figures | [12](12-limits-and-budgets.md)                                     | Spawn/kill/memory/battery on real handsets is hardware debt; published battery numbers are design targets. | H3, H11, H13                                                   |
+| Feature                                         | Where it appears                                                   | Blocker                                                                                                    | Tracked as                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| A published `tp` package or signed binary       | [3](03-hello-world-with-the-cli.md)                                | Nothing is published or notarized; every install is built from source.                                     | H17, [release plan](../RELEASE-PLAN.md)                |
+| Key rotation, revocation, multi-maintainer apps | [3](03-hello-world-with-the-cli.md), [10](10-updates-and-trust.md) | Out of scope for v1. Lose the key and the app can never be updated.                                        | [docs/package-format.md](../docs/package-format.md) §1 |
+| React binding for the UI                        | [1](01-what-you-are-building.md)                                   | A custom reconciler is designed but unbuilt, and explicitly non-blocking for v1.                           | [TASKS.md](../TASKS.md) — optional backlog             |
+| Hyperbee replication between devices            | [6](06-storage-and-files.md)                                       | v1 Hyperbee is local-only; cross-device sync topics are future work.                                       | [docs/miniapp-sdk.md](../docs/miniapp-sdk.md)          |
+| Mini-app IPC and shared storage                 | [1](01-what-you-are-building.md), [5](05-capabilities.md)          | Deliberately deferred, not missing. Do not design a suite of cooperating apps.                             | [LIMITATIONS.md §7](../LIMITATIONS.md)                 |
+| Group messaging, attachments, history sync      | [7](07-identity-messaging-and-peers.md)                            | Not in v1 scope.                                                                                           | [LIMITATIONS.md §7](../LIMITATIONS.md)                 |
+| Physical-device performance and battery figures | [12](12-limits-and-budgets.md)                                     | Spawn/kill/memory/battery on real handsets is hardware debt; published battery numbers are design targets. | H3, H11, H13                                           |
 
 ## ⚠️ Works, with limits
 

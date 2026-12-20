@@ -10,7 +10,7 @@ register: none
 current tree. Phases 1–6 and 7.1 landed; the shapes they produced are described by the
 current documentation ([developer glossary](../../docs/glossary.md),
 [specs index](../../specs/README.md), and the package READMEs). Only Phase 7.3 was
-deferred, and it is carried in [STATUS-SOFTWARE.md](../../STATUS-SOFTWARE.md) rather than
+deferred, and it is carried in [STATUS-SOFTWARE.md](../../TASKS.md) rather than
 here. Do not treat any statement below as current.
 
 Progress at archive time (2026-07-24):

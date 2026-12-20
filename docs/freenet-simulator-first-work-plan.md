@@ -311,7 +311,7 @@ desktop/headless release or the simulator-verified software milestones above.
 
 ## 9. Recommended order
 
-The open workstreams are tracked in [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md):
+The open workstreams are tracked in [TASKS.md](../TASKS.md):
 `FN-A1-ANDROID-E5` and `FN-A2-IOS-WASM` in the Backlog, and `FN-E1-LIVE-EVIDENCE`,
 `FN-E2-WRITE-INTEROP`, `FN-F-DISTRIBUTION`, and `FN-DEVICE-CONFIRM` in the blocked backlog,
 waiting on the `public-network-approval`, `code-signing`, and device resources

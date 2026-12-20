@@ -411,7 +411,7 @@ Freenet reads all refuse.
 ## 10. Registering this work
 
 The fourteen IDs in the Phase tables are filed as rows in the **Backlog** table of
-`STATUS-SOFTWARE.md`, with the types and `--requires` chains those tables state
+`TASKS.md`, with the types and `--requires` chains those tables state
 (`APPR-OPTIONAL-CAPS` additionally requires `CAP-MANIFEST-V2`, since both ride the same
 `formatVersion: 2` change). `npm run work:next` walks them in that order; close each with
 `npm run work:done` ([work tracking](work-tracking.md)). Rows land via `work:add`, never by

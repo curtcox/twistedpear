@@ -175,7 +175,7 @@ sealed traces) now live in
 privacy boundary, which is now in the live document.
 
 The remaining phases are tracked as `TRACE-5-SHRINK` and `TRACE-6-CHROME` in the
-[software backlog](../STATUS-SOFTWARE.md).
+[software backlog](../TASKS.md).
 
 ## 10. Open questions
 

@@ -10,7 +10,7 @@ register: none
 > **Historical design baseline.** This document preserves the original goals, decisions,
 > phase structure, and exit criteria. It is not the current status tracker. See
 > [STATUS-COMPLETE.md](STATUS-COMPLETE.md) for verified work,
-> [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md) for the remaining software backlog, and
+> [STATUS-SOFTWARE.md](../../TASKS.md) for the remaining software backlog, and
 > [STATUS-HARDWARE.md](STATUS-HARDWARE.md) for device-, account-, and real-network-gated work.
 
 A plan for a peer-to-peer app platform built on **React Native** (UI), the **Pears stack**
@@ -110,7 +110,7 @@ conformance/
 | Document | Contents |
 |---|---|
 | [STATUS-COMPLETE.md](STATUS-COMPLETE.md) | Verified complete steps with test/CI references |
-| [STATUS-SOFTWARE.md](STATUS-SOFTWARE.md) | Incomplete work that needs no additional hardware |
+| [STATUS-SOFTWARE.md](../../TASKS.md) | Incomplete work that needs no additional hardware |
 | [STATUS-HARDWARE.md](STATUS-HARDWARE.md) | Incomplete work that requires devices, LAN, or Apple account |
 
 ### Phase 0 — Feasibility spikes (de-risk before committing)

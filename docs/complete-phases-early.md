@@ -11,7 +11,7 @@ index `work:done` writes; this file holds the Phase 0 and Phase 1 evidence
 tables that used to live there. Phase 2 onward remains in
 [STATUS-COMPLETE-PHASES.md](../STATUS-COMPLETE-PHASES.md).
 
-Open software work: [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md). Device/account-gated
+Open software work: [TASKS.md](../TASKS.md). Device/account-gated
 work: [STATUS-HARDWARE.md](../STATUS-HARDWARE.md).
 
 ## Phase 0 — Feasibility spikes
@@ -92,7 +92,7 @@ work: [STATUS-HARDWARE.md](../STATUS-HARDWARE.md).
 | TS ⇄ Python LXMF opportunistic over TCP | `packages/lxmf-ts/test/interop.test.ts` | `INTEROP=1 npm run test:interop`               |
 | Bare LXMF interop                       | `conformance/bare-interop/tests.mjs`    | `npm run test:bare-interop`                    |
 
-### M8 — Partial (software items done; see STATUS-SOFTWARE.md for soak/tag gaps)
+### M8 — Partial (software items done; see TASKS.md for soak/tag gaps)
 
 | Item                                                                       | Evidence                                                                                            | Verify                                                         |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |

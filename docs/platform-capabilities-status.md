@@ -8,7 +8,7 @@ register: none
 
 Per-capability matrix across every TwistedPear peer implementation type. This is a
 **matrix view**, not a fourth backlog register: open work stays in
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) and [STATUS-HARDWARE.md](../STATUS-HARDWARE.md);
+[TASKS.md](../TASKS.md) and [STATUS-HARDWARE.md](../STATUS-HARDWARE.md);
 completed evidence stays in [STATUS-COMPLETE.md](../STATUS-COMPLETE.md).
 
 | Authority                    | Role                                                                                                                                                                                                                                        |
@@ -82,7 +82,7 @@ Cross-cutting wiring gaps (affect many rows below):
 - Device I/O software (phases 1–7) is unit-tested with simulated drivers; Devices UI and
   preview surfaces are wired on all shipping hosts. SPEC-DEVICE session formal vectors
   pass (`npm run formal:device-session`). Remaining: more Expo drivers (motion/battery)
-  and hardware evidence ([STATUS-SOFTWARE](../STATUS-SOFTWARE.md) Device I/O row).
+  and hardware evidence ([TASKS.md](../TASKS.md#optional) Device I/O task).
 
 ## Core capabilities
 
@@ -267,5 +267,5 @@ When adding a capability:
 1. Extend `CAPABILITY_DEFINITIONS` or the device registry (then `npm run generate:device-registry` and `npm run generate:capability-risk`).
 2. Bump `HOST_API_VERSION` when required by `addedInHostApi`.
 3. Update this matrix’s cells for each `HostPlatformId`.
-4. Keep STATUS-SOFTWARE / STATUS-HARDWARE as the backlog authorities; only change cells here
+4. Keep TASKS.md as the backlog authority; only change cells here
    when evidence moves.

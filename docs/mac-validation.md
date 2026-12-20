@@ -8,7 +8,7 @@ register: none
 
 How to validate every TwistedPear implementation that can run on one macOS
 machine with no additional hardware. Companion to
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) (what remains open) and
+[TASKS.md](../TASKS.md) (what remains open) and
 [docs/ci-policy.md](ci-policy.md) (how CI covers the same suites). This plan
 brings the full CI matrix — Ubuntu + macOS jobs, nightly soaks, and the
 `workflow_dispatch` emulator lab — onto a local Mac, plus AI-assisted layers
@@ -33,7 +33,7 @@ Three scripts support this plan:
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `conformance/mac-validation/setup.sh`                          | Idempotent installer for repo deps, Playwright Chromium, CocoaPods, JDK 17, Android SDK/AVD, Maestro, the conformance Docker image, and optional vector venv. Safe to re-run.                                           |
 | `conformance/mac-validation/doctor.mjs` (`npm run doctor:mac`) | Verifies every tool is present, correctly versioned, and functional. Exits non-zero with per-check fix hints on failure. `--ai` additionally makes live (free) key-verification calls to the Anthropic and OpenAI APIs. |
-| `conformance/mac-validation/triage.mjs` (`npm run triage:mac`) | Builds a provider-neutral Stage 9 triage package from failed validation logs: command metadata, bounded log tails, the reusable prompt, and matching `STATUS-SOFTWARE.md` row candidates.                               |
+| `conformance/mac-validation/triage.mjs` (`npm run triage:mac`) | Builds a provider-neutral Stage 9 triage package from failed validation logs: command metadata, bounded log tails, the reusable prompt, and matching `TASKS.md` task candidates.                                        |
 
 Run order: `bash conformance/mac-validation/setup.sh` then `npm run doctor:mac`.
 The doctor is the gate for every later stage — do not start a stage whose
@@ -277,7 +277,7 @@ npm run test:ios-soak            # add :required when the sim lane must gate
 Each defaults to ~5 min (`SOAK_DURATION_MS=300000` equivalents). ~1 h total.
 
 **Plan-duration tier (opt-in).** These close the remaining
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) exits. Run serially, they total
+[TASKS.md](../TASKS.md) exits. Run serially, they total
 **265 h — about eleven days** — with the Mac held awake throughout. Prefer the
 release wrapper over the bare runner: it detaches, watches, notifies on failure,
 and can be resumed.
@@ -374,10 +374,10 @@ the fallback, first verify the tool is signed in and can see this repository.
 
 Wrap any stage in a log-capturing runner (`script -q <log> npm run <suite>`
 or `... 2>&1 | tee`). On failure, feed the tail of the log plus the suite
-name and the relevant STATUS-SOFTWARE row to the AI tool and ask for:
+name and the relevant TASKS.md task to the AI tool and ask for:
 (1) failure classification — product bug / flaky test / environment /
 toolchain, (2) the most likely responsible file(s), (3) a drafted
-STATUS-SOFTWARE.md row update. Batch all failures from a pass into one
+TASKS.md task update. Batch all failures from a pass into one
 request so clustering works across suites.
 
 Simplest harness: point Codex or Claude Code at the log directory with the
@@ -391,7 +391,7 @@ can be sent to either model:
 You are triaging TwistedPear mac-validation failures. Use only the attached
 logs and repository context. For each failed suite, classify the failure as
 product bug, flaky test, environment, or toolchain; identify likely files;
-propose the next verification command; draft any STATUS-SOFTWARE.md update.
+propose the next verification command; draft any TASKS.md update.
 Do not mark a plan-duration soak complete unless the requested duration ran.
 ```
 
@@ -484,5 +484,5 @@ issue was found.
 See [mac-validation-run-log.md](../archive/evidence/mac-validation-run-log.md) for the per-suite table and screenshot capture notes.
 
 Plan-duration soaks (Stage 8 opt-in) are scheduled separately and are the
-only remaining software-tier exits in STATUS-SOFTWARE once the standard pass
+only remaining software-tier exits in TASKS.md once the standard pass
 is green.

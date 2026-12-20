@@ -109,7 +109,7 @@ The status endpoint binds to localhost only and is off unless you ask for it.
 > on a dedicated machine is a release requirement that has not yet been met, and the
 > soak tests that would confirm memory and quota behaviour over days are still open.
 > Tracked as **H20** and as the `RQ-` rows in
-> [STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md).
+> [TASKS.md](../TASKS.md).
 
 ## Next
 

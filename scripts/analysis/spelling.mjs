@@ -51,6 +51,7 @@ const GLOBS = [
   "LIMITATIONS.md",
   "RELEASE-PLAN.md",
   "STATUS-*.md",
+  "TASKS.md",
   "docs/**/*.md",
   "guide/**/*.md",
   "authors/**/*.md",

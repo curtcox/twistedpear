@@ -10,7 +10,7 @@ A map of how TwistedPear is put together: the layers, the package graph, the sha
 can take, the paths a mini-app and a message travel, and the machinery that keeps all of it
 honest. It is an orientation document, not a status claim — for what is built and verified,
 read [STATUS-COMPLETE.md](../STATUS-COMPLETE.md); for what is open, read
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md) and [STATUS-HARDWARE.md](../STATUS-HARDWARE.md).
+[TASKS.md](../TASKS.md) and [STATUS-HARDWARE.md](../STATUS-HARDWARE.md).
 Each section ends by naming the canonical document for its subsystem, and
 [docs/README.md](README.md) is the index that arbitrates which document that is.
 

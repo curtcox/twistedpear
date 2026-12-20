@@ -6,23 +6,37 @@ audited: 2026-08-23
 register: none
 -->
 
-How open work is recorded, prioritised, and closed. The commands here are the
-supported way to change a register row; the checks in `npm run work:check`
-assume nothing else does.
+How open work is recorded, prioritised, and closed. Open work is a
+[Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md)
+list, [TASKS.md](../TASKS.md). The commands here are the supported way to add,
+close, and reclassify its tasks; the checks in `npm run work:check` assume
+nothing else does.
 
 ## Where the data lives
 
-| File                                                | Holds                                                                                       |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `STATUS-*.md`, `RELEASE-PLAN.md`                    | The human-readable registers: ID, status, title, evidence, verification.                    |
-| [work/metadata.json](../work/metadata.json)         | Per-ID classification, prerequisites, verification command, dates.                          |
-| [work/resources.json](../work/resources.json)       | External prerequisites — hardware, accounts, a real LAN — and whether we have them.         |
-| [work/history.jsonl](../work/history.jsonl)         | Append-only journal of every add, close, and audit.                                         |
-| [work/audit-report.json](../work/audit-report.json) | The last recorded periodic review — findings, and the ratchet snapshot it compares against. |
+| File                                                | Holds                                                                                         |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [TASKS.md](../TASKS.md)                             | Open work, in Tasklines: name, state, title, notes, dependencies, and the resources it needs. |
+| `STATUS-COMPLETE*.md`                               | Ledgers of work finished before TASKS.md (pipe tables). Closed, not added to.                 |
+| [work/metadata.json](../work/metadata.json)         | Per-ID classification, verification command, dates, and evidence once closed.                 |
+| [work/history.jsonl](../work/history.jsonl)         | Append-only journal of every add, close, and audit.                                           |
+| [work/audit-report.json](../work/audit-report.json) | The last recorded periodic review — findings, and the ratchet snapshot it compares against.   |
 
-The registers stay the source of truth for **what exists and what state it is
-in**. The sidecar answers **what kind of work it is and what it waits on** —
-questions a markdown table cannot carry without becoming unreadable.
+TASKS.md is the source of truth for **what exists, what state it is in, and what
+it waits on**. Each of those facts lives in one place:
+
+| Fact                           | Where                                                                                               |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Open, done, in progress        | The task's box: `[ ]`, `[x]`, `[/]`, `[-]` (cancelled). `#planned` and `#deferred` tag an open box. |
+| Waits on other work            | `after:` on the task                                                                                |
+| Waits on a resource            | `needs:` on the task, naming a `#resource` task that `gives:` it                                    |
+| Kind of work, how to verify it | `work/metadata.json`, keyed by the task's `^name`                                                   |
+
+Only named tasks (`^ID`) are tracked; a task without a name, such as those in the
+**Optional** section, is invisible to `work:*`. Tasklines owns the file's layout,
+so it is excluded from Prettier, and `work:check` runs `tasklines check --strict`
+on it. `npx tasklines next`, `show` and `link` work on it directly, but use the
+`work:*` commands to add and close: they keep the metadata and journal in step.
 
 ## Commands
 
@@ -187,12 +201,14 @@ npm run work:add -- --id=BUG-LINK-RETRY --type=bug \
 `--type` is required and must be one of the hand-assignable classes above
 (everything except `broken-gate`, which is derived) — this is the
 field the prioritisation runs on. `--verify` is required because `work:done`
-refuses to close an item with no way to check it. Rows land in the **Backlog**
-table of `STATUS-SOFTWARE.md` unless `--register` and `--section` say otherwise.
+refuses to close an item with no way to check it. The task is added with
+`tasklines add`, at the end of the **Backlog** section of TASKS.md unless
+`--section` names another heading.
 
-`--requires` takes item IDs and `res:` resource tokens in any mix. A token must
-be declared in `work/resources.json`; a typo is reported as an error rather than
-leaving the item silently parked forever.
+`--requires` takes item IDs and `res:` resource tokens in any mix; they are
+written on the task as `after:` and `needs:`. A token must be a declared
+`#resource` task; a typo is refused rather than leaving the item silently
+parked forever.
 
 ### Reclassifying work
 
@@ -219,11 +235,14 @@ npm run work:done -- --id=BUG-LINK-RETRY --evidence=packages/reticulum-ts/test/l
   `release/evidence-logs/`. A non-zero exit leaves the item open.
 - An item with unfinished prerequisites cannot be closed at all.
 
-On success the row moves from `STATUS-SOFTWARE.md` to `STATUS-COMPLETE.md`
-(hardware rows and release gates flip in place, since their prose sections and
-statements stay where they are), the metadata gains `completed` and `evidence`,
-and the journal gains a `close` event. The command then reports which items the
-close just unblocked.
+On success the task is ticked in place with `tasklines done`, which adds
+`done:` with today's date and an `Evidence:` note; the metadata gains
+`completed` and `evidence`, and the journal gains a `close` event. The command
+then reports which items the close just unblocked. Finished tasks stay in
+TASKS.md as the record until `npx tasklines archive --all --before <date>` moves
+them to `TASKS-done.md`, which is a register file too. The first archive creates
+that file without a `tp-doc` header; add one (`lifecycle: live`, `register: work`)
+in the same commit.
 
 Hardware items are verified by a physical runbook, not a command, so their
 `verify` reads `runbook:STATUS-HARDWARE.md#...`. Closing one requires
@@ -268,14 +287,16 @@ too, which is exactly the condition worth gating on.
 
 ### Acquiring a resource
 
-When a device or account arrives, flip it in `work/resources.json`:
+Resources are `#resource` tasks at the end of TASKS.md, one per prerequisite,
+each assigned to @curt. When a device or account arrives, tick its task:
 
-```json
-"rnode-pair": { "available": true, "acquired": "2026-09-01" }
+```sh
+npx tasklines done res-rnode-pair --note "Two RNodes on the bench"
 ```
 
-Every item waiting on it becomes actionable at once; `npm run work:unblocked`
-shows the new list.
+Every task that `needs:` it becomes actionable at once; `npm run work:unblocked`
+shows the new list. To declare a new prerequisite, add a task such as
+`- [ ] A LoRa gateway ^res-lora-gateway gives:lora-gateway who:curt #resource #external`.
 
 ## Reviewing what changed
 
@@ -295,9 +316,9 @@ any unverified close. Filter with `--id`, `--type`, `--action`, `--unverified`,
 against the working tree, reporting items added, closed, reopened, retyped, and
 prerequisite changes, plus resources that flipped. It never reads the journal.
 
-The reason for keeping both: closing an item moves its row between files, which
-git records as a delete plus an unrelated add, so `git blame` and `git log -L`
-lose the item's own history. The journal follows the item; the diff follows the
+The reason for keeping both: until 2026-12-20 closing an item moved its row
+between files, and archiving still does, which git records as a delete plus an
+unrelated add, so `git blame` and `git log -L` lose the item's own history. The journal follows the item; the diff follows the
 commits.
 
 ## Auditing what the tracking produced
@@ -321,18 +342,20 @@ Families, checks, thresholds, and the report format are in
 
 Run by `npm run test:doc-audit`, which is part of `npm run check:ci-base`.
 
-| Check                | Fails when                                                                                         |
-| -------------------- | -------------------------------------------------------------------------------------------------- |
-| metadata shape       | Unknown field, bad class, malformed ID or date, missing required field.                            |
-| resources shape      | A resource lacks a boolean `available`, or its token is malformed.                                 |
-| canonical form       | `work/metadata.json` is not sorted/keyed canonically. `--write` fixes it.                          |
-| register coverage    | A register row has no metadata entry, or an entry has no row.                                      |
-| prerequisites        | A `requires` entry resolves to nothing, a cycle exists, or a done item depends on unfinished work. |
-| verify commands      | A `verify` names an npm script that does not exist, or a runbook file that does not.               |
-| evidence paths       | Cited evidence does not exist in the repo.                                                         |
-| journal shape        | A malformed line, unknown action, or a timestamp that goes backwards.                              |
-| journal append-only  | The committed journal is not a byte prefix of the working copy.                                    |
-| journal vs registers | A row is `done` with no closing event, or an event contradicts the register.                       |
+| Check                | Fails when                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| metadata shape       | Unknown field, bad class, malformed ID or date, missing required field.                      |
+| resources shape      | A `#resource` task gives a malformed token.                                                  |
+| canonical form       | `work/metadata.json` is not sorted/keyed canonically. `--write` fixes it.                    |
+| work list            | `tasklines check --strict` reports an error or warning in TASKS.md.                          |
+| dependency source    | A TASKS.md task also has `requires` in metadata, a second copy that could drift.             |
+| register coverage    | A register row has no metadata entry, or an entry has no row.                                |
+| prerequisites        | A dependency resolves to nothing, a cycle exists, or a done item depends on unfinished work. |
+| verify commands      | A `verify` names an npm script that does not exist, or a runbook file that does not.         |
+| evidence paths       | Cited evidence does not exist in the repo.                                                   |
+| journal shape        | A malformed line, unknown action, or a timestamp that goes backwards.                        |
+| journal append-only  | The committed journal is not a byte prefix of the working copy.                              |
+| journal vs registers | A row is `done` with no closing event, or an event contradicts the register.                 |
 
 The last two are the ones that matter for trust. `AGENTS.md` says not to change
 status registers merely to make a test pass; the journal reconciliation is what
@@ -356,12 +379,6 @@ epoch, and that it precedes any close. A date-based exemption would have been
 widenable after the fact by backdating an item's `completed` field; this is not.
 
 ## Bootstrapping and repair
-
-`node scripts/work/backfill.mjs --write` seeds metadata for register rows that
-have none, inferring verification commands from the register columns and
-classifying by ID convention. It skips existing entries unless `--overwrite`.
-Use it after a bulk register import, then review the diff by hand — the class of
-a piece of work is a judgement, not something a script can read off a table.
 
 `npm run work:check -- --write` rewrites `work/metadata.json` in canonical form.
 It does not fix anything else; every other failure is a real disagreement between

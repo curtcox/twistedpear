@@ -2,11 +2,13 @@
 import { spawnSync } from "node:child_process";
 import { repoRoot } from "../doc-audit/repo-root.mjs";
 import { parseRegisterRows } from "../doc-audit/register.mjs";
-import { REGISTER_FILES } from "../doc-audit/paths.mjs";
+import { taskResources } from "../doc-audit/tasklines.mjs";
+
+const LEGACY_RESOURCES_FILE = "work/resources.json";
+import { HISTORICAL_REGISTER_FILES } from "../doc-audit/paths.mjs";
 import {
   METADATA_FILE,
   RESOURCES_FILE,
-  loadMetadata,
   loadResources,
   loadWork,
 } from "./lib.mjs";
@@ -44,14 +46,19 @@ function showAtRev(root, rev, file) {
  * @returns {{ items: Map<string, { status: string; type: string; requires: string[] }>; resources: Map<string, boolean> }}
  */
 export function snapshotAt(root, rev) {
-  /** @type {Map<string, { status: string; type: string; requires: string[] }>} */
+  /** @type {Map<string, { status: string; type: string; requires: string[]; fromFile?: boolean }>} */
   const items = new Map();
 
-  for (const file of REGISTER_FILES) {
+  for (const file of HISTORICAL_REGISTER_FILES) {
     const text = showAtRev(root, rev, file);
     if (text === null) continue;
     for (const row of parseRegisterRows(text, file)) {
-      items.set(row.id, { status: row.status, type: "", requires: [] });
+      items.set(row.id, {
+        status: row.status,
+        type: "",
+        requires: row.requires ?? [],
+        fromFile: row.requires !== undefined,
+      });
     }
   }
 
@@ -61,16 +68,21 @@ export function snapshotAt(root, rev) {
     const item = items.get(id);
     if (!item) continue;
     item.type = entry.type ?? "";
-    item.requires = entry.requires ?? [];
+    if (!item.fromFile) item.requires = entry.requires ?? [];
   }
 
-  const resourceText = showAtRev(root, rev, RESOURCES_FILE);
-  const resourceFile = resourceText
-    ? JSON.parse(resourceText)
-    : { resources: {} };
+  // Resources were work/resources.json until 2026-12-20, then #resource tasks.
+  const legacyText = showAtRev(root, rev, LEGACY_RESOURCES_FILE);
+  const tasksText =
+    legacyText === null ? showAtRev(root, rev, RESOURCES_FILE) : null;
+  const declared = legacyText
+    ? (JSON.parse(legacyText).resources ?? {})
+    : tasksText
+      ? taskResources(tasksText)
+      : {};
   /** @type {Map<string, boolean>} */
   const resources = new Map(
-    Object.entries(resourceFile.resources ?? {}).map(([token, entry]) => [
+    Object.entries(declared).map(([token, entry]) => [
       token,
       Boolean(entry.available),
     ]),
@@ -85,7 +97,6 @@ export function snapshotAt(root, rev) {
  */
 function snapshotNow(root) {
   const { items } = loadWork(root);
-  const metadata = loadMetadata(root);
   return {
     items: new Map(
       items.map((item) => [
@@ -93,7 +104,7 @@ function snapshotNow(root) {
         {
           status: item.status,
           type: item.type,
-          requires: metadata.items[item.id]?.requires ?? [],
+          requires: item.requires,
         },
       ]),
     ),
@@ -145,8 +156,8 @@ export function diffSince(rev, root = repoRoot()) {
         detail: `${then.type || "untyped"} -> ${now.type || "untyped"}`,
       });
     }
-    const wasRequires = then.requires.join(",");
-    const nowRequires = now.requires.join(",");
+    const wasRequires = [...then.requires].sort().join(",");
+    const nowRequires = [...now.requires].sort().join(",");
     if (wasRequires !== nowRequires) {
       changes.push({
         kind: "requires",

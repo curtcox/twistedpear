@@ -61,7 +61,7 @@ describe("work:done refuses to close on insufficient evidence", () => {
 
   it("refuses while a required resource is marked unavailable", () => {
     expect(close({ id: "GATED", evidence: "work" })).toThrow(
-      /marks unavailable/,
+      /resource task in TASKS.md is not ticked/,
     );
   });
 
@@ -78,9 +78,9 @@ describe("work:done refuses to close on insufficient evidence", () => {
     expect(close({ id: "OPEN", evidence: "work", verify: "exit 3" })).toThrow(
       /verification failed with exit 3/,
     );
-    const rows = readFileSync(join(repo.root, "STATUS-SOFTWARE.md"), "utf8");
-    expect(rows, "the row must stay open after a failed run").toContain(
-      "| OPEN | open |",
+    const tasks = readFileSync(join(repo.root, "TASKS.md"), "utf8");
+    expect(tasks, "the task must stay open after a failed run").toContain(
+      "- [ ] OPEN ^OPEN",
     );
   });
 
@@ -123,18 +123,18 @@ describe("work:done records what it did", () => {
   });
   afterEach(() => repo.cleanup());
 
-  it("runs the command, moves the row, and reports what it unblocked", () => {
+  it("runs the command, ticks the task, and reports what it unblocked", () => {
     const result = closeWork(
       { id: "A", evidence: "work/metadata.json" },
       repo.root,
     );
     expect(result.unblocked).toEqual(["B"]);
 
-    const source = readFileSync(join(repo.root, "STATUS-SOFTWARE.md"), "utf8");
-    const archive = readFileSync(join(repo.root, "STATUS-COMPLETE.md"), "utf8");
-    expect(source).not.toContain("| A ");
-    expect(archive).toContain("| A ");
-    expect(archive).toContain("done");
+    // Ticked in place, with a date and the evidence, by tasklines itself.
+    const tasks = readFileSync(join(repo.root, "TASKS.md"), "utf8");
+    expect(tasks).toMatch(/^- \[x\] A \^A done:\d{4}-\d{2}-\d{2}$/m);
+    expect(tasks).toContain("  Evidence: `work/metadata.json`");
+    expect(tasks).toContain("- [ ] B ^B after:A");
 
     const event = readJournal(repo.root).at(-1);
     expect(event.action).toBe("close");

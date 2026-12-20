@@ -98,7 +98,7 @@ describe("registry health audit", () => {
   it("reports a declared resource that nothing requires", () => {
     const findings = only(auditRegistry(repo.root, NOW), "orphan-resource");
     expect(findings.map((finding) => finding.where)).toEqual([
-      "work/resources.json spare",
+      expect.stringMatching(/^TASKS\.md:\d+ res-spare$/),
     ]);
   });
 

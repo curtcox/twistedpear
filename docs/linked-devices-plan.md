@@ -86,7 +86,7 @@ hosts still start unlinked: `createNodeHost` loads a single identity, and
 both hashes and calls `enable`, then registers host and app serving destinations under
 `identities().serving`, is what remains. Desktop and mobile still need to mount
 `createSiblingDecisionChrome` so held proposals are visible in the running host. This is
-tracked as `ID-HOST-WIRING` in the [software backlog](../STATUS-SOFTWARE.md), after the
+tracked as `ID-HOST-WIRING` in the [software backlog](../TASKS.md), after the
 already-complete linked-mode and sibling-chrome core items.
 
 ## Non-goals for v1

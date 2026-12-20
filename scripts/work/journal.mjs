@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { repoRoot } from "../doc-audit/repo-root.mjs";
 import { parseRegisterRows } from "../doc-audit/register.mjs";
-import { REGISTER_FILES } from "../doc-audit/paths.mjs";
+import { HISTORICAL_REGISTER_FILES } from "../doc-audit/paths.mjs";
 import { HISTORY_FILE } from "./lib.mjs";
 
 export const ACTIONS = new Set([
@@ -256,7 +256,7 @@ function auditEpochAgainstGit(epoch, root) {
   const problems = [];
   /** @type {Map<string, string>} */
   const wasDone = new Map();
-  for (const file of REGISTER_FILES) {
+  for (const file of HISTORICAL_REGISTER_FILES) {
     const shown = spawnSync("git", ["show", `${epoch.commit}:${file}`], {
       cwd: root,
       encoding: "utf8",

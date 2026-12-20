@@ -65,7 +65,7 @@ one-sided `counterpart:` all fail the build.
 | Browse every documented code sample, with live and editor links                 | [Sample catalog](https://curtcox.github.io/twistedpear/samples/)                                                                                                                                                                                         |
 | Learn the platform interactively                                                | [Handbook mini-app](../apps/handbook/README.md)                                                                                                                                                                                                          |
 | Check implemented and verified work                                             | [Completed-work evidence](../STATUS-COMPLETE.md) (index); [v1 pipeline table](../STATUS-COMPLETE-PIPELINE.md); [apps/Guida table](../STATUS-COMPLETE-APPS.md); [early phases](complete-phases-early.md); [phase 2+ tables](../STATUS-COMPLETE-PHASES.md) |
-| Check remaining software work                                                   | [Software backlog](../STATUS-SOFTWARE.md)                                                                                                                                                                                                                |
+| Check remaining software work                                                   | [Work list](../TASKS.md)                                                                                                                                                                                                                                 |
 | Check hardware- or account-gated work                                           | [Hardware status](../STATUS-HARDWARE.md)                                                                                                                                                                                                                 |
 | Check capability × host implementation / testing / validation                   | [Platform capabilities status](platform-capabilities-status.md)                                                                                                                                                                                          |
 | Review known limitations                                                        | [Limitations](../LIMITATIONS.md)                                                                                                                                                                                                                         |
@@ -75,15 +75,16 @@ one-sided `counterpart:` all fail the build.
 ## Status and history
 
 The status documents are intentionally disjoint: completed evidence belongs in
-[STATUS-COMPLETE.md](../STATUS-COMPLETE.md), open software work in
-[STATUS-SOFTWARE.md](../STATUS-SOFTWARE.md), and device/account/real-network work in
-[STATUS-HARDWARE.md](../STATUS-HARDWARE.md). Everything under
+[STATUS-COMPLETE.md](../STATUS-COMPLETE.md) and its companion ledgers, and all open
+work (software, release gates, and device/account/real-network campaigns) in
+[TASKS.md](../TASKS.md), a Tasklines list. The procedures for hardware campaigns are
+in [STATUS-HARDWARE.md](../STATUS-HARDWARE.md). Everything under
 [`archive/`](../archive/README.md) preserves design rationale and acceptance criteria; it
 does not override those registers, and it does not describe current behaviour.
 
 Those registers are read and written by the `work:*` commands rather than by hand:
 `npm run work:next` picks the next unblocked item, `npm run work:add` and
-`npm run work:done` change rows, and `npm run work:log` / `npm run work:diff` review
+`npm run work:done` add and close tasks, and `npm run work:log` / `npm run work:diff` review
 what changed. See [work tracking](work-tracking.md) for the classification,
 prerequisite, and verification rules those commands enforce, and
 [work audit](work-audit.md) for the periodic review that re-reads those registers

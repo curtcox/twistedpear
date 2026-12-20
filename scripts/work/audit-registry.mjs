@@ -163,7 +163,7 @@ function sharedVerify(open) {
 
 /**
  * @param {import("./lib.mjs").WorkItem[]} items
- * @param {Record<string, { available: boolean; note?: string }>} resources
+ * @param {Record<string, { available: boolean; note?: string; line?: number }>} resources
  * @returns {import("./audit-lib.mjs").Finding[]}
  */
 function orphanResources(items, resources) {
@@ -182,9 +182,9 @@ function orphanResources(items, resources) {
       family: "registry",
       check: "orphan-resource",
       severity: "low",
-      where: `work/resources.json ${token}`,
+      where: `TASKS.md:${resources[token].line ?? 0} res-${token}`,
       summary: `resource "${token}" is declared but no item requires it${resources[token].note ? ` (${resources[token].note})` : ""}`,
-      ask: `Does some open item actually need ${token}? Add it to that item's --requires, or drop the token.`,
+      ask: `Does some open task actually need ${token}? Add needs:${token} to it, or cancel the resource task.`,
     });
   }
   return findings;
